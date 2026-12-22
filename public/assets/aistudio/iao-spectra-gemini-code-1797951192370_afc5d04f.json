@@ -1,0 +1,353 @@
+{
+  "schema_version": "1.0.0",
+  "target_level": "IAO_OLYMPIAD",
+  "canvas_spec": {
+    "name": "SourceToDetectorCorrelationCanvas",
+    "shared_axes": {
+      "primary": "log10_wavelength_nm",
+      "secondary": "log10_frequency_hz",
+      "energy_overlay": "kev_for_xray_band"
+    },
+    "global_state_schema": {
+      "lock_mode": "rest_frame | observer_frame",
+      "redshift_z": "number",
+      "peculiar_velocity_kms": "number",
+      "beaming_angle_deg": "number",
+      "effective_temp_k": "number",
+      "log_electron_pressure_cgs": "number",
+      "metallicity_dex": "number",
+      "extinction_av_mag": "number",
+      "selective_rv": "number",
+      "active_bands": ["radio", "submm", "ir", "optical", "uv", "xray"]
+    },
+    "layers": [
+      "intrinsic_sed_envelope",
+      "boltzmann_saha_population_overlay",
+      "line_optical_depth_and_broadening",
+      "kinematic_cosmological_shift_operator",
+      "extinction_and_photoelectric_screen",
+      "bandpass_photometry_and_residual_strip"
+    ]
+  },
+  "sections": [
+    {
+      "id": "sec_continuum_sed",
+      "title": "Continuum & Multi-Band SED Engines",
+      "scope_note": "Connects thermal, non-thermal, and free-free continua across radio, optical, and X-ray windows without relying on single-band approximations.",
+      "concepts": [
+        {
+          "id": "sed_representation_scaling",
+          "name": "F_nu vs. F_lambda Representation and Peak Drift",
+          "statement": "Specific flux densities satisfy F_nu * d_nu = F_lambda * d_lambda, so power-law indices and Wien-like maxima shift between wavelength and frequency representations.",
+          "key_invariants": [
+            "F_lambda = F_nu * (c / lambda^2) at every monochromatic point",
+            "For F_nu proportional to nu^alpha, F_lambda is proportional to lambda^(-2 - alpha)",
+            "Integrated bolometric flux F_bol = integral(F_nu d_nu) = integral(F_lambda d_lambda) is representation-invariant"
+          ],
+          "degenerate_boundary_limits": [
+            "Rayleigh-Jeans limit (h*nu << k*T): B_nu proportional to nu^2 while B_lambda proportional to lambda^(-4), preserving the same slope index magnitude with opposite sign",
+            "Wien tail (h*nu >> k*T): exponential cutoff dominates power-law differences, compressing apparent peak separation",
+            "Bolometric-to-band ratio collapses when filter width approaches zero or falls far outside the SED peak"
+          ],
+          "draggable_visual_controls": [
+            "Toggle F_nu, F_lambda, and nu*F_nu curves on the same axis",
+            "Drag temperature T_eff slider with live markers for lambda_max and nu_max",
+            "Adjust bandpass center and fractional width delta_lambda / lambda"
+          ],
+          "iao_problem_use_cases": [
+            "Converting a published radio-to-optical spectral index alpha into an optical color slope",
+            "Reconciling a nu*F_nu (SED) peak energy with a photon-count (N_E) X-ray spectrum peak"
+          ],
+          "common_pitfalls": [
+            "Differentiating B_lambda(T) and plugging lambda_max into Wien's law calibrated for B_nu(T)",
+            "Fitting a straight line to log(F_lambda) vs. log(nu) without the Jacobian factor"
+          ]
+        },
+        {
+          "id": "composite_sed_crossband",
+          "name": "Thermal, Synchrotron, and Bremsstrahlung Composite SEDs",
+          "statement": "Multi-band sources combine distinct emission mechanisms whose dominance swaps across frequency; inferring radius or magnetic field requires separating overlapping components.",
+          "key_invariants": [
+            "Bolometric luminosity scaling L_bol = 4 * pi * d_L^2 * F_bol / (1 + z)^2 (check convention with luminosity distance definition)",
+            "Optically thin synchrotron slope alpha_thin = -(p - 1)/2 locked to electron index p",
+            "Thermal bremsstrahlung high-frequency cutoff exp(-h*nu / (k*T_e)) independent of emission measure"
+          ],
+          "degenerate_boundary_limits": [
+            "Synchrotron self-absorption turnover (tau_nu ~ 1): F_nu scales as nu^(5/2) in homogeneous slabs, masking intrinsic injection slope",
+            "Zero-metallicity / hot-corona limit: line cooling vanishes, leaving pure continuum where T_e is constrained only by the exponential roll-off",
+            "Single-band degeneracy: two blackbodies of different (R, T) can match one photometric color over a narrow baseline"
+          ],
+          "draggable_visual_controls": [
+            "Drag synchrotron turnover frequency nu_sa and electron index p",
+            "Blend stellar blackbody (T_star) with X-ray bremsstrahlung (k*T_e) and normalization ratios",
+            "Inspect residual chi-square bar when dropping one band from the fit"
+          ],
+          "iao_problem_use_cases": [
+            "Separating host-galaxy starlight from AGN synchrotron/X-ray emission in multi-band photometry",
+            "Estimating brightness temperature T_b from radio flux density and angular size limits"
+          ],
+          "common_pitfalls": [
+            "Using T_b >> 10^12 K in a thermal blackbody radius formula",
+            "Assuming a single power-law interpolation across the optical-to-X-ray gap"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_boltzmann_saha",
+      "title": "Boltzmann-Saha Ionization & Excitation Overlays",
+      "scope_note": "Links atomic level populations and ionization stages to continuum temperature and electron density, explaining non-monotonic line strengths.",
+      "concepts": [
+        {
+          "id": "boltzmann_excitation_lock",
+          "name": "Boltzmann Ratio and Partition Function Coupling",
+          "statement": "Within a single ionization stage in LTE, the ratio of two level populations depends on excitation energy difference and statistical weights, while absolute fractions require the partition function U(T).",
+          "key_invariants": [
+            "N_b / N_a = (g_b / g_a) * exp(-(E_b - E_a) / (k * T))",
+            "Line-pair temperature diagnostic: ln((N_b/g_b)/(N_a/g_a)) is linear in -(E_b - E_a)/(k*T)",
+            "Sum over all bound states equals total stage population N_j"
+          ],
+          "degenerate_boundary_limits": [
+            "High-temperature limit (k*T >> E_b - E_a): population ratio saturates at g_b / g_a, losing temperature sensitivity",
+            "Low-temperature / metastable limit: collisional de-excitation fails, breaking strict LTE ratios",
+            "Degenerate multiplet spacing (Delta_E << k*T): closely spaced sublevels behave as a combined statistical weight"
+          ],
+          "draggable_visual_controls": [
+            "Drag T slider with live bar chart of N_i / N_tot for H I, He I, Fe I, and Ca II levels",
+            "Toggle statistical weight g_i and partition function U(T) compensation"
+          ],
+          "iao_problem_use_cases": [
+            "Deriving excitation temperature from two absorption lines of the same ion",
+            "Explaining why Balmer absorption peaks in A-type stars rather than O-type stars"
+          ],
+          "common_pitfalls": [
+            "Dropping g_b / g_a when reading excitation diagrams",
+            "Treating a drop in H-alpha equivalent width above 10,000 K as lower hydrogen abundance"
+          ]
+        },
+        {
+          "id": "saha_pressure_ionization",
+          "name": "Saha Ionization Equilibrium and Electron-Pressure Shifts",
+          "statement": "Ionization balance trades temperature against electron pressure P_e; higher surface gravity (higher P_e) pushes ionization thresholds to higher temperatures.",
+          "key_invariants": [
+            "(N_{j+1} * P_e) / N_j is a function of T and ionization potential chi_j via the Saha equation",
+            "Fixed ionization ratio N_{j+1}/N_j traces a diagnostic curve in the (T, log P_e) plane",
+            "Relative abundance ratio Z_A / Z_B cancels in same-element stage ratios, while metallicity [Z/H] shifts total opacity"
+          ],
+          "degenerate_boundary_limits": [
+            "Complete ionization / stripping (X_ion -> 1): high-energy lines vanish regardless of further T increase",
+            "Zero-metallicity / metal-poor limit: metal lines disappear while electron donor balance shifts toward H and He",
+            "Pressure-ionization / Inglis-Teller cutoff: high n_e merges upper bound levels into the continuum"
+          ],
+          "draggable_visual_controls": [
+            "Drag a probe across a 2D (T, log P_e) Saha contour map with live ionization fractions",
+            "Compare dwarf (log g ~ 4.5) vs. supergiant (log g ~ 1.0) markers at identical T_eff"
+          ],
+          "iao_problem_use_cases": [
+            "Distinguishing luminosity classes from Mg II / Fe II vs. Fe I or He II / He I ratios",
+            "Estimating electron density n_e from a measured ionization ratio and continuum temperature"
+          ],
+          "common_pitfalls": [
+            "Assuming spectral type uniquely fixes T_eff across giants and dwarfs",
+            "Confusing ionization fraction with elemental mass fraction"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_radiative_transfer_lines",
+      "title": "Radiative Transfer, Saturation & Broadening Kernels",
+      "scope_note": "Maps column density and velocity fields into line cores, damping wings, and blended complexes across optical and X-ray transitions.",
+      "concepts": [
+        {
+          "id": "curve_of_growth_saturation",
+          "name": "Curve of Growth and Optically Thick Saturation",
+          "statement": "Equivalent width W_lambda transitions from linear growth in the optically thin regime to logarithmic flattening (saturation) and finally square-root damping-wing growth.",
+          "key_invariants": [
+            "Optically thin linear regime (tau_0 << 1): W_lambda proportional to N * f * lambda^2",
+            "Damping regime (tau_0 >> 10^3): W_lambda proportional to sqrt(N * f * gamma * lambda^4)",
+            "Rest-frame equivalent width conservation under pure redshift: W_obs = (1 + z) * W_rest"
+          ],
+          "degenerate_boundary_limits": [
+            "Core saturation plateau: a 10x change in column density yields minimal W_lambda change, causing severe abundance underestimates",
+            "Blackbody line-center saturation (absorption): residual intensity floors at I_c * exp(-tau_source), never strictly zero if thermal emission fills the core",
+            "Unresolved saturated doublet: W_blend < W_1 + W_2 due to overlapping optical depth"
+          ],
+          "draggable_visual_controls": [
+            "Drag column density log(N), Doppler parameter b, and damping constant gamma on the W_lambda vs. N curve",
+            "Toggle line-core filling factor (covering fraction C_f) for emission/absorption saturation"
+          ],
+          "iao_problem_use_cases": [
+            "Checking whether a doublet ratio matches f_1/f_2 (optically thin) or 1:1 (saturated)",
+            "Computing absorbing column N_H from Lyman-alpha damping wings vs. weak metal lines"
+          ],
+          "common_pitfalls": [
+            "Multiplying an optically thin abundance formula by a measured doublet ratio without testing saturation",
+            "Forgetting the (1 + z) factor when comparing observed and rest-frame equivalent widths"
+          ]
+        },
+        {
+          "id": "broadening_and_blends",
+          "name": "Voigt Profiles, Kinematic Broadening, and Multiplet Blending",
+          "statement": "Observed line shapes convolve thermal/natural Voigt profiles with macro-scale velocity kernels; separating thermal from turbulent or rotational broadening requires multi-line leverage.",
+          "key_invariants": [
+            "Thermal Doppler width sigma_v = sqrt(k * T / m) scales as m^(-1/2), separating light and heavy ions",
+            "Convolution preserves integrated line flux (for emission) and area-weighted optical depth",
+            "Equivalent-width ratio of a resolved multiplet locks to atomic gf ratios in the optically thin limit"
+          ],
+          "degenerate_boundary_limits": [
+            "Instrumental resolution limit (R = lambda / delta_lambda): narrow lines converge to the LSF width, biasing FWHM-based temperatures upward",
+            "Blended multiplet degeneracy: when delta_v < FWHM_total, single-Gaussian fits overestimate W_lambda of the dominant line",
+            "High v*sin(i) rotational smearing: shallow broad troughs drop below continuum SNR before centroiding"
+          ],
+          "draggable_visual_controls": [
+            "Adjust T_ion, microturbulence xi_t, rotational v*sin(i), and spectrograph resolving power R",
+            "Drag doublet separation delta_lambda across the PSF to watch deblending residuals"
+          ],
+          "iao_problem_use_cases": [
+            "Separating kinetic gas temperature from bulk turbulence using O VI vs. Fe XVII widths",
+            "Detecting spectroscopic binaries or outflows from asymmetric line-wing bisectors"
+          ],
+          "common_pitfalls": [
+            "Converting a rotationally broadened H-alpha profile directly into a gas temperature",
+            "Fitting one Voigt component to a blended [N II] + H-alpha + [N II] complex"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_shifts_locking",
+      "title": "Doppler, Relativistic & Cosmological Shift Locking",
+      "scope_note": "Tracks how velocity and expansion lock multiple spectral features together while altering flux density, bandwidth, and surface brightness.",
+      "concepts": [
+        {
+          "id": "velocity_redshift_locking",
+          "name": "Multi-Line Shift Locking and Relativistic Beaming",
+          "statement": "All spectral lines and continuum anchors from a coherent emitter shift by the same factor (1 + z_tot) in wavelength, while relativistic jets additionally apply angle-dependent Doppler boosting.",
+          "key_invariants": [
+            "Wavelength ratio lock: lambda_obs,A / lambda_obs,B = lambda_rest,A / lambda_rest,B is invariant under z",
+            "Doppler factor delta = [gamma * (1 - beta * cos(theta))]^(-1)",
+            "Boosted flux density for power-law jet: F_nu,obs = delta^(p - alpha_convention) * F_nu,emit (verify sign convention explicitly)"
+          ],
+          "degenerate_boundary_limits": [
+            "Single-line ambiguity: one isolated emission line cannot separate z from rest-frame transition identity without a second feature or continuum break",
+            "Transverse Doppler limit (cos(theta) = 0): zero radial velocity yet nonzero redshift z = gamma - 1",
+            "Extreme redshift cutoff (1 + z >> 1): rest-frame UV/optical diagnostics exit the optical window into IR/submm"
+          ],
+          "draggable_visual_controls": [
+            "Lock/unlock z_cosmo, radial v_r, and jet beaming (beta, theta) with live comb markers for Lyman/Balmer/X-ray lines",
+            "Compare non-relativistic v/c against relativistic Doppler shift curves"
+          ],
+          "iao_problem_use_cases": [
+            "Confirming high-z Lyman-alpha vs. [O II] / H-alpha identifications using line-comb spacing",
+            "Constraining jet viewing angle theta from radio-to-X-ray variability and beaming ratios"
+          ],
+          "common_pitfalls": [
+            "Adding v_pec / c directly to z_cosmo instead of multiplying (1 + z_cosmo)*(1 + z_pec) - 1",
+            "Using the wrong exponent on delta between continuous jets and discrete plasmoids"
+          ]
+        },
+        {
+          "id": "cosmological_surface_brightness",
+          "name": "Surface Brightness, Bandwidth, and K-Correction Coupling",
+          "statement": "Cosmological expansion dims bolometric surface brightness by (1 + z)^(-4) and introduces a K-correction between fixed observed filters and shifting rest-frame SEDs.",
+          "key_invariants": [
+            "I_bol,obs = I_bol,emit / (1 + z)^4 (Tolman dimming)",
+            "Photometric K-correction links observed magnitude m_R to rest-frame M_Q via shifting bandpass sampling",
+            "Observed line-to-continuum flux ratio is invariant under pure (1 + z) scaling when both lie inside the same spectrum"
+          ],
+          "degenerate_boundary_limits": [
+            "Negative K-correction regime: when a steep rising SED enters a fixed band at higher z, dimming can partially offset distance modulus growth",
+            "Band-edge crossing: a strong emission line entering/exiting a narrow filter produces artificial color jumps mimicking a break"
+          ],
+          "draggable_visual_controls": [
+            "Sweep redshift z while holding two fixed observer filters to watch K-correction and color tracks",
+            "Overlay Tolman (1 + z)^(-4) dimming against angular-diameter-distance scaling"
+          ],
+          "iao_problem_use_cases": [
+            "Explaining why submm dusty galaxies have nearly flat flux density across wide redshift intervals",
+            "Correcting galaxy colors before applying a rest-frame color-magnitude relation"
+          ],
+          "common_pitfalls": [
+            "Applying K-corrections twice (once in luminosity distance and once in color matching)",
+            "Ignoring emission-line contribution inside broad photometric bands"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_extinction_screening",
+      "title": "Extinction, Reddening & Bandpass Screening",
+      "scope_note": "Models foreground dust, gas absorption edges, and instrumental response as multiplicative filters that bias inferred temperatures and redshifts.",
+      "concepts": [
+        {
+          "id": "extinction_rv_effective_wavelength",
+          "name": "Extinction Curves, R_V Variation, and Effective-Wavelength Shift",
+          "statement": "Foreground dust attenuates short wavelengths more strongly than long ones according to R_V = A_V / E(B - V), shifting the effective wavelength of broad filters as extinction grows.",
+          "key_invariants": [
+            "A_lambda = tau_lambda * 1.086 (exact pogson conversion from optical depth)",
+            "Color excess E(B - V) = (m_B - m_V)_obs - (m_B - m_V)_intr = A_B - A_V",
+            "A_V = R_V * E(B - V) holds only for the defined extinction law and unshifted bands"
+          ],
+          "degenerate_boundary_limits": [
+            "Gray / large-grain limit (R_V >> 3.1): colors redden weakly while total A_V remains large, hiding extinction in color-color plots",
+            "High-A_V / UV-dropout limit: optical bands lose SNR while IR bands preserve the SED anchor",
+            "Zero-dust / foreground-screen degeneracy: a cool star and a reddened hot star can share one optical color"
+          ],
+          "draggable_visual_controls": [
+            "Drag A_V and R_V sliders with a 2175 A bump toggle to watch the (U-B) vs. (B-V) reddening vector",
+            "Display live shift in lambda_eff inside B and V passbands"
+          ],
+          "iao_problem_use_cases": [
+            "Dereddening photometry before fitting a blackbody radius or distance modulus",
+            "Separating intrinsic AGN power-law flattening from R_V-dependent dust extinction"
+          ],
+          "common_pitfalls": [
+            "Using R_V = 3.1 blindly in dense molecular clouds or circumstellar shells",
+            "Applying a monochromatic A_V correction to a bolometric luminosity without integrating over the SED"
+          ]
+        },
+        {
+          "id": "absorption_edges_screening",
+          "name": "Photoelectric Edges, Lyman Breaks, and Instrumental Cutoffs",
+          "statement": "Sharp absorption edges (Lyman limit, K-edges) and detector quantum-efficiency rolls create discontinuities that must be distinguished from physical continuum turnovers.",
+          "key_invariants": [
+            "Optical depth jump across an edge scales with column density N_ion and photoionization cross section sigma_edge",
+            "Edge wavelength in observer frame locks to z_abs via lambda_obs = lambda_edge * (1 + z_abs)"
+          ],
+          "degenerate_boundary_limits": [
+            "Optically thick edge (tau_edge >> 1): transmitted flux saturates near zero, bounding only a lower limit on column density",
+            "Detector saturation / pile-up in X-rays: hardens apparent spectrum and mimics an absorption edge",
+            "Redshifted edge aligned with filter roll-off: degenerate with photometric dropout redshift"
+          ],
+          "draggable_visual_controls": [
+            "Drag foreground absorber column log(N_H) and absorber redshift z_abs independently of source z_em",
+            "Toggle CCD/X-ray detector QE envelope to spot instrumental vs. astrophysical edges"
+          ],
+          "iao_problem_use_cases": [
+            "Estimating z_abs from an intervening Lyman-limit system in a quasar spectrum",
+            "Distinguishing intrinsic X-ray reflection/absorption from Galactic N_H foreground screening"
+          ],
+          "common_pitfalls": [
+            "Assigning an intervening absorber redshift z_abs to the host galaxy",
+            "Ignoring detector QE drop-offs when reading a raw X-ray count spectrum"
+          ]
+        }
+      ]
+    }
+  ],
+  "validation_fixtures": [
+    {
+      "id": "fixture_balmer_peak",
+      "description": "A0V star vs. O5V star: verify Saha ionization suppresses neutral H n=2 population at high T despite higher continuum flux."
+    },
+    {
+      "id": "fixture_lya_damping",
+      "description": "Damped Lyman-alpha system: verify W_lambda exits the flat plateau and locks N_H_I via Lorentzian wings."
+    },
+    {
+      "id": "fixture_blazar_lock",
+      "description": "Redshifted jet + dust screen: verify line-comb z invariance while E(B-V) and R_V shift color residuals."
+    }
+  ]
+}

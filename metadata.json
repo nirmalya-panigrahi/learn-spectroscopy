@@ -1,0 +1,6 @@
+{
+  "name": "Prism Atlas — Spectroscopy Guide",
+  "description": "A split learning guide for Chemistry (IChO) and Astronomy (IAO) spectroscopy, with one interactive concept per page and full mathematical typesetting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
