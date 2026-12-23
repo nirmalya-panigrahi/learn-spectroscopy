@@ -7,7 +7,7 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
 
   return {
-    base:'/learn-spectroscopy',
+    base:'/learn-spectroscopy/',
     plugins: [
       react(),
       tailwindcss(),

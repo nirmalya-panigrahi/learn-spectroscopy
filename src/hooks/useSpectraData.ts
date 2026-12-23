@@ -100,9 +100,9 @@ export function useSpectraData() {
 
   useEffect(() => {
     let cancelled = false;
-    const base = import.meta.env.BASE_URL || '/';
-    const ichoUrl = `${base}${ICH0_PATH}`;
-    const iaoUrl = `${base}${IAO_PATH}`;
+    const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+    const ichoUrl = `${base}${ICH0_PATH.replace(/^\/+/, '')}`;
+    const iaoUrl = `${base}${IAO_PATH.replace(/^\/+/, '')}`;
 
     async function load() {
       setLoading(true);
