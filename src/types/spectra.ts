@@ -88,6 +88,21 @@ export interface VariableDefinition {
   meaning: string;
 }
 
+export interface PhysicsDerivationStep {
+  title: string;
+  equation?: string;
+  explanation: string;
+}
+
+export interface OlympiadProblem {
+  id: string;
+  difficulty: 'Warm-up' | 'Standard' | 'Gold Medal';
+  prompt: string;
+  hint: string;
+  solutionSteps: string[];
+  answer: string;
+}
+
 export interface ConceptGuide {
   displayEquation: string;
   equationCaption: string;
@@ -98,6 +113,8 @@ export interface ConceptGuide {
     body: string;
   }[];
   takeaway: string;
+  physicsDerivation?: PhysicsDerivationStep[];
+  olympiadProblems?: OlympiadProblem[];
 }
 
 export interface UnifiedConcept {
@@ -116,6 +133,7 @@ export interface UnifiedConcept {
   useCases: string[];
   commonPitfalls: string[];
   controlsHint: string[];
+  isBridge?: boolean;
 }
 
 export interface SpectraLibrary {
@@ -134,4 +152,5 @@ export interface SpectraLibrary {
 export type ActiveRoute =
   | { view: 'hero' }
   | { view: 'guide' }
+  | { view: 'elements' }
   | { view: 'concept'; discipline: Discipline; conceptId: string };

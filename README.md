@@ -6,15 +6,18 @@
 ![KaTeX](https://img.shields.io/badge/Math-KaTeX-475569?style=flat-square)
 ![Tests](https://img.shields.io/badge/Tests-Vitest-0D7A72?style=flat-square)
 
-**Prism Atlas** is an interactive, math-formatted learning guide split between **Chemistry (IChO molecular spectroscopy)** and **Astronomy (IAO astrophysical spectroscopy)**. Each concept lives on its own focused page with one display equation, a plain-language variable glossary, a live interactive SVG diagram, and a patient step-by-step walkthrough.
+**Prism Atlas** is an interactive, math-formatted learning guide spanning **Chemistry (IChO molecular spectroscopy)** and **Astronomy (IAO astrophysical spectroscopy)**. It combines 20 source JSON concepts, 4 bridge concepts that fill progression gaps, first-principles physics derivations, worked Olympiad problems with hints and solutions, and a 118-element **Periodic Table of Spectroscopy**.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  subgraph Data["Static JSON Datasets"]
-    IChO["icho-spectra.json\n(10 Chemistry Concepts)"]
-    IAO["iao-spectra.json\n(10 Astronomy Concepts)"]
+  subgraph Data["Static Datasets"]
+    IChO["icho-spectra.json\n(10 Chemistry)"]
+    IAO["iao-spectra.json\n(10 Astronomy)"]
+    Bridge["bridgeConcepts.ts\n(+4 Bridge Topics)"]
+    Deriv["Physics Derivations &\nOlympiad Problems"]
+    Elements["periodicSpectroscopy.ts\n(118 Elements)"]
   end
 
   subgraph Core["App Core"]
@@ -24,34 +27,38 @@ flowchart LR
   end
 
   subgraph Views["Focused Single-Concept UI"]
-    Hero["SplitHero\n(50/50 Chemistry & Astronomy)"]
-    Sidebar["ConceptSidebar & Index Modal"]
-    Page["ConceptPage\n(1 Concept / Page)"]
-    Visuals["VisualRouter\n(20 Interactive SVG Diagrams)"]
-    Guide["GuidePage\n(Spectrum & Fixtures)"]
+    Hero["SplitHero\n(Basics, EM Explorer & 4-Stage Progression)"]
+    Sidebar["Persistent ConceptSidebar\n& Index Modal"]
+    Page["ConceptPage\n(Explanation · Physics · Problems · Limits)"]
+    Visuals["VisualRouter\n(24 Interactive SVG Diagrams)"]
+    PT["PeriodicTablePage\n(Grid & 118-Row Table)"]
+    Guide["GuidePage\n(Notation & Benchmarks)"]
   end
 
   IChO --> Loader
   IAO --> Loader
-  Loader --> Hero
-  Loader --> Sidebar
-  Loader --> Page
-  Loader --> Guide
+  Loader --> Bridge
+  Bridge --> Hero
+  Bridge --> Sidebar
+  Bridge --> Page
+  Deriv --> Page
+  Elements --> PT
   MathFmt --> Hero
   MathFmt --> Page
   MathFmt --> Guide
+  MathFmt --> PT
   Physics --> Visuals
   Page --> Visuals
 ```
 
 ## Features
 
-- **50/50 Split Hero Overview**: Compares molecular spectroscopy (NMR, IR, UV-Vis, MS) with astrophysical spectroscopy (SED continua, Boltzmann–Saha, radiative transfer, redshift locking, extinction) with live sample graphs.
-- **One Concept per Page**: 20 dedicated learning pages (10 Chemistry + 10 Astronomy) loaded directly from the source JSON files.
-- **Consistent Math Typesetting**: All titles, statements, invariants, boundary limits, use cases, pitfalls, and walkthroughs render through KaTeX (`katex`).
-- **Interactive SVG Graphics**: Every concept includes hands-on sliders and toggles driven by pure, unit-tested physics helpers.
-- **Searchable Concept Index**: Quickly filter and jump between all 20 concepts across both disciplines.
-- **Responsive & Accessible**: Mobile drawer navigation, accessible range sliders with tabular numerals, reduced-motion compliance, and explicit loading, empty, and error states.
+- **Spectroscopy Basics & 4-Stage Progression**: Interactive quantum transition explorer (Absorption, Emission, Scattering/Raman), live electromagnetic spectrum slider, and a sequenced curriculum linking all 24 concepts.
+- **24 Single-Concept Pages**: 12 Chemistry (10 IChO + Beer–Lambert & 2D NMR/NOE bridges) and 12 Astronomy (10 IAO + Radiative Transfer Equation & Binary RV/Zeeman bridges).
+- **Physics Derivations & Worked Olympiad Problems**: Every concept includes a numbered first-principles derivation and practice problems with independent Hint and Step-by-Step Solution toggles.
+- **Periodic Table of Spectroscopy (118 Elements)**: Switch between an 18-column periodic grid and a searchable 118-row table featuring ionization energies, optical/UV line barcodes, NMR isotopes, and Chemistry/Astronomy notes. Superheavy elements without archived optical line lists are explicitly flagged rather than fabricated.
+- **Consistent Math Typesetting**: Equations, explanations, derivations, and problems render through KaTeX (`katex`).
+- **Persistent Sidebar Navigation**: Full-height left sidebar on desktop and accessible slide-out drawer on mobile, with fast access to the Concept Index modal, Periodic Table, and Notation Guide.
 
 ## Local Setup
 
@@ -73,7 +80,7 @@ Open `http://localhost:3000`.
 
 ## GitHub Pages Deployment
 
-`.github/workflows/deploy.yml` automatically typechecks, tests, builds, and deploys to GitHub Pages on pushes to `main`. `vite.config.ts` honors `VITE_BASE_PATH` so static assets and JSON datasets resolve correctly under repository subpaths.
+`.github/workflows/deploy.yml` builds and deploys `dist/` to GitHub Pages on pushes to `main`. `vite.config.ts` sets `base: '/learn-spectroscopy/'` so static assets and JSON datasets resolve correctly under the repository subpath.
 
 ## Environment Hygiene
 

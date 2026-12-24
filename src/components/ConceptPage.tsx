@@ -13,7 +13,7 @@ interface ConceptPageProps {
   onSwitchDiscipline: (discipline: Discipline) => void;
 }
 
-type DetailTab = 'explanation' | 'invariants' | 'applications';
+type DetailTab = 'explanation' | 'physics' | 'problems' | 'invariants' | 'applications';
 
 export function ConceptPage({
   concept,
@@ -23,18 +23,39 @@ export function ConceptPage({
   onSwitchDiscipline,
 }: ConceptPageProps) {
   const [tab, setTab] = useState<DetailTab>('explanation');
+  const [shownHints, setShownHints] = useState<Record<string, boolean>>({});
+  const [shownSolutions, setShownSolutions] = useState<Record<string, boolean>>({});
   const guide = getConceptGuide(concept.id);
 
-  // Reset tab to plain explanation whenever the user opens a new concept
+  // Reset tab and revealed problem hints/solutions whenever the user opens a new concept
   useEffect(() => {
     setTab('explanation');
+    setShownHints({});
+    setShownSolutions({});
   }, [concept.id]);
+
+  const toggleHint = (id: string) =>
+    setShownHints((prev) => ({ ...prev, [id]: !prev[id] }));
+
+  const toggleSolution = (id: string) =>
+    setShownSolutions((prev) => ({ ...prev, [id]: !prev[id] }));
 
   const isChem = concept.discipline === 'chemistry';
   const accentText = isChem ? 'text-[#0D7A72]' : 'text-[#2B4696]';
   const accentBgSoft = isChem ? 'bg-[#EBF6F5]' : 'bg-[#EEF2FB]';
   const accentBorder = isChem ? 'border-[#B8DFDC]' : 'border-[#C7D4F2]';
   const otherDiscipline: Discipline = isChem ? 'astronomy' : 'chemistry';
+
+  const hasPhysics = Boolean(guide?.physicsDerivation && guide.physicsDerivation.length > 0);
+  const hasProblems = Boolean(guide?.olympiadProblems && guide.olympiadProblems.length > 0);
+
+  const tabs: Array<[DetailTab, string]> = [
+    ['explanation', 'Explanation'],
+    ...(hasPhysics ? [['physics', 'Physics & Derivation'] as [DetailTab, string]] : []),
+    ...(hasProblems ? [['problems', 'Olympiad Problems'] as [DetailTab, string]] : []),
+    ['invariants', 'Rules & Limits'],
+    ['applications', 'Use Cases & Pitfalls'],
+  ];
 
   return (
     <article className="flex-1 min-w-0 px-5 sm:px-8 lg:px-12 py-8 sm:py-10 max-w-5xl">
@@ -46,6 +67,12 @@ export function ConceptPage({
           </span>
           <span aria-hidden="true">·</span>
           <span>{concept.sectionTitle}</span>
+          {concept.isBridge && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span className="font-medium text-slate-700">Bridge topic</span>
+            </>
+          )}
           <span aria-hidden="true">·</span>
           <span>
             Concept {concept.index} of {concept.totalInDiscipline}
@@ -113,13 +140,7 @@ export function ConceptPage({
           aria-label="Explanation sections"
           className="flex items-center gap-1 border-b border-slate-200 mb-6 overflow-x-auto"
         >
-          {(
-            [
-              ['explanation', 'Step-by-step Explanation'],
-              ['invariants', 'Rules & Boundary Limits'],
-              ['applications', 'Use Cases & Pitfalls'],
-            ] as const
-          ).map(([key, label]) => (
+          {tabs.map(([key, label]) => (
             <button
               key={key}
               type="button"
@@ -128,7 +149,7 @@ export function ConceptPage({
               onClick={() => setTab(key)}
               className={`px-4 py-2.5 text-sm font-medium whitespace-nowrap shrink-0 border-b-2 transition-colors cursor-pointer ${
                 tab === key
-                  ? `border-slate-900 text-slate-900`
+                  ? 'border-slate-900 text-slate-900'
                   : 'border-transparent text-slate-500 hover:text-slate-900'
               }`}
             >
@@ -176,7 +197,119 @@ export function ConceptPage({
           </div>
         )}
 
-        {/* Tab 2: JSON Invariants & Degenerate Boundary Limits */}
+        {/* Tab 2: Physics & Mathematical Derivation */}
+        {tab === 'physics' && guide?.physicsDerivation && (
+          <div className="space-y-6 max-w-[74ch]">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              First-principles physical derivation behind the formula, connecting microscopic quantum mechanics or radiative physics to the measured spectrum.
+            </p>
+            <ol className="divide-y divide-slate-200">
+              {guide.physicsDerivation.map((step, i) => (
+                <li key={step.title} className="py-5 first:pt-2 space-y-3">
+                  <h3 className="text-sm font-semibold text-slate-900">
+                    <span className={`font-mono tabular-nums mr-2 ${accentText}`}>
+                      {String(i + 1).padStart(2, '0')}.
+                    </span>
+                    <MathText text={step.title} />
+                  </h3>
+                  {step.equation && (
+                    <div className={`rounded-lg border ${accentBorder} ${accentBgSoft}/45 px-4 py-3 overflow-x-auto`}>
+                      <MathBlock latex={step.equation} />
+                    </div>
+                  )}
+                  <p className="text-[15px] text-slate-700 leading-[1.7]">
+                    <MathText text={step.explanation} />
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+
+        {/* Tab 3: Worked Olympiad Problems */}
+        {tab === 'problems' && guide?.olympiadProblems && (
+          <div className="space-y-6 max-w-[76ch]">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Practice problems calibrated for {isChem ? 'IChO' : 'IAO'} spectroscopy reasoning. Try solving each prompt on paper before revealing the hint or full solution.
+            </p>
+            {guide.olympiadProblems.map((prob, idx) => {
+              const hintVisible = Boolean(shownHints[prob.id]);
+              const solVisible = Boolean(shownSolutions[prob.id]);
+              return (
+                <div
+                  key={prob.id}
+                  className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4"
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-slate-100 text-xs">
+                    <span className={`font-semibold tabular-nums ${accentText}`}>
+                      Problem {idx + 1} · {prob.difficulty}
+                    </span>
+                    <span className="text-slate-400 font-mono">
+                      {isChem ? 'IChO' : 'IAO'} style
+                    </span>
+                  </div>
+
+                  <p className="text-[15px] text-slate-800 leading-[1.7]">
+                    <MathText text={prob.prompt} />
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => toggleHint(prob.id)}
+                      className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      {hintVisible ? 'Hide Hint' : 'Show Hint'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => toggleSolution(prob.id)}
+                      className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        solVisible
+                          ? 'bg-slate-900 text-white'
+                          : isChem
+                            ? 'bg-[#EBF6F5] text-[#0D7A72] hover:bg-[#D9EFECE6] border border-[#B8DFDC]'
+                            : 'bg-[#EEF2FB] text-[#2B4696] hover:bg-[#E1E8F8] border border-[#C7D4F2]'
+                      }`}
+                    >
+                      {solVisible ? 'Hide Solution' : 'Show Solution'}
+                    </button>
+                  </div>
+
+                  {hintVisible && (
+                    <div className="rounded-lg bg-amber-50/70 border border-amber-200 p-4 text-sm text-amber-950 leading-relaxed">
+                      <span className="font-semibold block text-xs text-amber-800 mb-1">
+                        Hint
+                      </span>
+                      <MathText text={prob.hint} />
+                    </div>
+                  )}
+
+                  {solVisible && (
+                    <div className={`rounded-lg border ${accentBorder} ${accentBgSoft}/45 p-4 sm:p-5 space-y-3`}>
+                      <span className={`font-semibold block text-xs ${accentText}`}>
+                        Worked Solution
+                      </span>
+                      <ol className="space-y-2 text-sm text-slate-800 leading-relaxed list-decimal list-inside">
+                        {prob.solutionSteps.map((st, sIdx) => (
+                          <li key={sIdx}>
+                            <MathText text={st} />
+                          </li>
+                        ))}
+                      </ol>
+                      <div className="pt-3 border-t border-slate-200/80 text-sm text-slate-900">
+                        <span className="font-semibold mr-2">Final answer:</span>
+                        <MathText text={prob.answer} />
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Tab 4: JSON Invariants & Degenerate Boundary Limits */}
         {tab === 'invariants' && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="pt-4 border-t border-slate-200">
@@ -207,7 +340,7 @@ export function ConceptPage({
           </div>
         )}
 
-        {/* Tab 3: Problem Use Cases & Common Pitfalls */}
+        {/* Tab 5: Problem Use Cases & Common Pitfalls */}
         {tab === 'applications' && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="pt-4 border-t border-slate-200">

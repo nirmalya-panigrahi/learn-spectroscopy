@@ -1,4 +1,4 @@
-import { BookOpen, Compass, Search, X } from 'lucide-react';
+import { BookOpen, Compass, LayoutGrid, Search, X } from 'lucide-react';
 import { MathText } from '@/src/components/MathText';
 import type { ActiveRoute, Discipline, SpectraLibrary } from '@/src/types/spectra';
 
@@ -84,8 +84,8 @@ export function ConceptSidebar({
             }}
             className={navItemClass(route.view === 'hero')}
           >
-            <Compass className="w-3.5 h-3.5" />
-            Overview
+            <Compass className="w-3.5 h-3.5 shrink-0" />
+            <span className="whitespace-nowrap">Overview</span>
           </button>
           <button
             type="button"
@@ -95,10 +95,29 @@ export function ConceptSidebar({
             }}
             className={navItemClass(route.view === 'guide')}
           >
-            <BookOpen className="w-3.5 h-3.5" />
-            Guide
+            <BookOpen className="w-3.5 h-3.5 shrink-0" />
+            <span className="whitespace-nowrap">Guide</span>
           </button>
         </div>
+
+        <button
+          type="button"
+          onClick={() => {
+            onNavigate({ view: 'elements' });
+            onCloseMobile();
+          }}
+          className={`w-full inline-flex items-center justify-between gap-2 px-3 py-2 text-xs font-medium rounded-lg border transition-colors cursor-pointer ${
+            route.view === 'elements'
+              ? 'bg-slate-900 text-white border-slate-900'
+              : 'text-slate-700 bg-white hover:bg-slate-50 border-slate-200'
+          }`}
+        >
+          <span className="inline-flex items-center gap-2 whitespace-nowrap">
+            <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
+            Periodic Table
+          </span>
+          <span className="font-mono text-[10px] opacity-70 tabular-nums">118</span>
+        </button>
 
         <button
           type="button"
@@ -169,6 +188,11 @@ export function ConceptSidebar({
                         {item.index}.
                       </span>
                       <MathText text={item.title} />
+                      {item.isBridge && (
+                        <span className="ml-1.5 text-[10px] font-medium opacity-60">
+                          · Bridge
+                        </span>
+                      )}
                     </button>
                   </li>
                 );

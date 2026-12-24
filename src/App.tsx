@@ -4,12 +4,18 @@ import { ConceptIndexModal } from '@/src/components/ConceptIndexModal';
 import { ConceptPage } from '@/src/components/ConceptPage';
 import { ConceptSidebar } from '@/src/components/ConceptSidebar';
 import { GuidePage } from '@/src/components/GuidePage';
+import { PeriodicTablePage } from '@/src/components/PeriodicTablePage';
 import { SplitHero } from '@/src/components/SplitHero';
+import { enrichWithBridgeConcepts } from '@/src/data/bridgeConcepts';
 import { useSpectraData } from '@/src/hooks/useSpectraData';
 import type { ActiveRoute, Discipline } from '@/src/types/spectra';
 
 export default function App() {
-  const { library, loading, error, retry } = useSpectraData();
+  const { library: rawLibrary, loading, error, retry } = useSpectraData();
+  const library = useMemo(
+    () => (rawLibrary ? enrichWithBridgeConcepts(rawLibrary) : null),
+    [rawLibrary],
+  );
   const [route, setRoute] = useState<ActiveRoute>({ view: 'hero' });
   const [sidebarDiscipline, setSidebarDiscipline] = useState<Discipline>('chemistry');
   const [indexOpen, setIndexOpen] = useState(false);
@@ -132,9 +138,19 @@ export default function App() {
               <SplitHero
                 library={library}
                 onEnterDiscipline={selectDiscipline}
-                onOpenGuide={() => setRoute({ view: 'guide' })}
+                onSelectConcept={selectConcept}
+                onOpenElements={() => {
+                  setRoute({ view: 'elements' });
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                onOpenGuide={() => {
+                  setRoute({ view: 'guide' });
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
               />
             )}
+
+            {route.view === 'elements' && <PeriodicTablePage />}
 
             {route.view === 'guide' && (
               <GuidePage
@@ -159,7 +175,7 @@ export default function App() {
         <footer className="border-t border-slate-200 bg-white mt-auto">
           <div className="px-5 sm:px-8 lg:px-12 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
             <span>Prism Atlas · Chemistry (IChO) &amp; Astronomy (IAO) Spectroscopy</span>
-            <span>20 interactive concept pages · Mathematical notation via KaTeX</span>
+            <span>24 concept pages · 118-element periodic reference · KaTeX math</span>
           </div>
         </footer>
       </div>
