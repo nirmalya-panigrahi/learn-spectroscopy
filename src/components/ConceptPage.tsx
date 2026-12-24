@@ -59,26 +59,6 @@ export function ConceptPage({
 
   return (
     <article className="flex-1 min-w-0 px-5 sm:px-8 lg:px-12 py-8 sm:py-10 max-w-5xl">
-      {/* Breadcrumb */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-        <div className="text-xs text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-1 tabular-nums">
-          <span className={`font-semibold capitalize ${accentText}`}>
-            {concept.discipline}
-          </span>
-          <span aria-hidden="true">·</span>
-          <span>{concept.sectionTitle}</span>
-          {concept.isBridge && (
-            <>
-              <span aria-hidden="true">·</span>
-              <span className="font-medium text-slate-700">Bridge topic</span>
-            </>
-          )}
-          <span aria-hidden="true">·</span>
-          <span>
-            Concept {concept.index} of {concept.totalInDiscipline}
-          </span>
-        </div>
-      </div>
 
       {/* Central Concept Title */}
       <header className="mb-8">

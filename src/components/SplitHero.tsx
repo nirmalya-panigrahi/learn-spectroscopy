@@ -8,7 +8,6 @@ interface SplitHeroProps {
   onEnterDiscipline: (discipline: Discipline) => void;
   onSelectConcept: (discipline: Discipline, conceptId: string) => void;
   onOpenElements: () => void;
-  onOpenGuide: () => void;
 }
 
 type InteractionMode = 'absorption' | 'emission' | 'raman';
@@ -477,7 +476,6 @@ export function SplitHero({
   onEnterDiscipline,
   onSelectConcept,
   onOpenElements,
-  onOpenGuide,
 }: SplitHeroProps) {
   const [logNm, setLogNm] = useState(2.7);
 
@@ -515,15 +513,10 @@ export function SplitHero({
     return pts.join(' ');
   }, [logNm]);
 
-  const totalConcepts = library.chemistry.concepts.length + library.astronomy.concepts.length;
-
   return (
     <main className="flex-1 px-5 sm:px-8 lg:px-12 py-10 sm:py-12 max-w-5xl w-full">
       {/* Hero heading squarely about spectroscopy */}
       <header className="max-w-3xl mb-8">
-        <p className="text-xs font-medium text-slate-500 mb-3 tabular-nums">
-          Interactive Learning Guide · {totalConcepts} Concept Pages · Derivations &amp; Olympiad Problems
-        </p>
         <h1 className="font-display text-[clamp(2.25rem,4.4vw,3.5rem)] leading-[1.08] font-semibold tracking-tight text-slate-900 text-balance">
           Spectroscopy: reading matter through light
         </h1>
@@ -784,9 +777,6 @@ export function SplitHero({
         className="mb-10 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
       >
         <div className="max-w-xl">
-          <p className="text-xs font-semibold text-slate-500 mb-1 tabular-nums">
-            Reference Atlas · All 118 Elements
-          </p>
           <h2 className="font-display text-xl sm:text-2xl font-semibold text-slate-900">
             Periodic Table of Spectroscopy
           </h2>
@@ -808,9 +798,6 @@ export function SplitHero({
       <section aria-label="Choose a spectroscopy track" className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="bg-white rounded-xl border border-slate-200 p-6 flex flex-col justify-between">
           <div>
-            <p className="text-xs font-semibold text-[#0D7A72] mb-2 tabular-nums">
-              Chemistry · IChO · {library.chemistry.concepts.length} concept pages
-            </p>
             <h3 className="font-display text-2xl font-semibold text-slate-900">
               Molecular Spectroscopy
             </h3>
@@ -830,9 +817,6 @@ export function SplitHero({
 
         <div className="bg-white rounded-xl border border-slate-200 p-6 flex flex-col justify-between">
           <div>
-            <p className="text-xs font-semibold text-[#2B4696] mb-2 tabular-nums">
-              Astronomy · IAO · {library.astronomy.concepts.length} concept pages
-            </p>
             <h3 className="font-display text-2xl font-semibold text-slate-900">
               Astrophysical Spectroscopy
             </h3>
@@ -850,17 +834,6 @@ export function SplitHero({
           </button>
         </div>
       </section>
-
-      <div className="mt-8 pt-6 border-t border-slate-200 flex items-center justify-between gap-4 text-xs text-slate-500">
-        <span>Use the sidebar to open any concept page or the 118-element table directly.</span>
-        <button
-          type="button"
-          onClick={onOpenGuide}
-          className="font-medium text-slate-900 underline underline-offset-4 decoration-slate-300 hover:decoration-slate-900 cursor-pointer whitespace-nowrap shrink-0"
-        >
-          Open notation guide
-        </button>
-      </div>
     </main>
   );
 }

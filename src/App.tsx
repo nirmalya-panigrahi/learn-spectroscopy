@@ -143,10 +143,6 @@ export default function App() {
                   setRoute({ view: 'elements' });
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                onOpenGuide={() => {
-                  setRoute({ view: 'guide' });
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
               />
             )}
 
@@ -172,12 +168,6 @@ export default function App() {
           </div>
         )}
 
-        <footer className="border-t border-slate-200 bg-white mt-auto">
-          <div className="px-5 sm:px-8 lg:px-12 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-            <span>Prism Atlas · Chemistry (IChO) &amp; Astronomy (IAO) Spectroscopy</span>
-            <span>24 concept pages · 118-element periodic reference · KaTeX math</span>
-          </div>
-        </footer>
       </div>
 
       <ConceptIndexModal

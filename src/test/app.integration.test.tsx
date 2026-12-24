@@ -80,7 +80,7 @@ describe('Prism Atlas integration flows', () => {
     const progression = screen.getByRole('region', { name: /Recommended learning progression/i });
     fireEvent.click(within(progression).getByRole('button', { name: /Beer–Lambert Law/i }));
     await waitFor(() => {
-      expect(screen.getByText(/Bridge topic/i)).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: /Beer–Lambert Law, Optical Depth/i })).toBeInTheDocument();
     });
   });
 
