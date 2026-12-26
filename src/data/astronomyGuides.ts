@@ -195,7 +195,7 @@ export const ASTRONOMY_GUIDES: Record<string, ConceptGuide> = {
       },
       {
         heading: 'Relativistic beaming and transverse redshift',
-        body: 'Even moving strictly sideways ($\\theta = 90^\\circ$, $\\cos\\theta = 0$), time dilation produces a nonzero transverse redshift $z = \\gamma - 1$. For jets aimed near our line of sight ($\\theta \\to 0^\\circ$), $\\delta$ skyrockets and amplifies observed power-law flux as $F_{\\nu,\\mathrm{obs}} = \\delta^{p - \\alpha} F_{\\nu,\\mathrm{emit}}$.',
+        body: 'Even moving strictly sideways ($\\theta = 90^\\circ$, $\\cos\\theta = 0$), time dilation produces a nonzero transverse redshift $z = \\gamma - 1$. For jets aimed near our line of sight ($\\theta \\to 0^\\circ$), $\\delta$ skyrockets and amplifies observed power-law flux ($F_\\nu \\propto \\nu^\\alpha$) as $\\delta^{3 - \\alpha}$ for a moving discrete blob and $\\delta^{2 - \\alpha}$ for a steady continuous jet.',
       },
     ],
     takeaway: 'Match multi-line combs in $\\log\\lambda$ space (constant shift!) and always combine cosmological and peculiar redshifts multiplicatively.',

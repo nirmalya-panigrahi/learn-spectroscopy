@@ -26,14 +26,14 @@ export const CHEM_PHYSICS_AND_PROBLEMS: Record<string, ExtraConceptContent> = {
         id: 'ihd_p1',
         difficulty: 'Standard',
         prompt:
-          'High-resolution ESI-MS in positive mode records a dominant peak at $m/z = 195.0877$ assigned to $[\\mathrm{M}+\\mathrm{Na}]^+$. Elemental ratios give neutral formula $\\mathrm{C}_8\\mathrm{H}_{10}\\mathrm{N}_4\\mathrm{O}_2$ (caffeine) as a candidate. (a) Verify whether its IHD is an integer and consistent with the Nitrogen Rule. (b) A student forgets to subtract $\\mathrm{Na}^+$ and computes IHD on $\\mathrm{C}_8\\mathrm{H}_{10}\\mathrm{N}_4\\mathrm{O}_2\\mathrm{Na}$ treating $\\mathrm{Na}$ as monovalent. What wrong IHD do they get?',
-        hint: 'Check nitrogen parity against nominal mass $M$, then recall each monovalent atom subtracts $\\tfrac{1}{2}$ from IHD.',
+          'High-resolution ESI-MS in positive mode records a dominant peak at $m/z = 195.0877$, assigned to protonated caffeine $[\\mathrm{M}+\\mathrm{H}]^+$ (formula $\\mathrm{C}_8\\mathrm{H}_{11}\\mathrm{N}_4\\mathrm{O}_2^+$). (a) Subtract $\\mathrm{H}^+$ to find neutral caffeine $\\mathrm{C}_8\\mathrm{H}_{10}\\mathrm{N}_4\\mathrm{O}_2$ and verify its IHD and Nitrogen Rule parity. (b) What value do you get if you apply the IHD formula directly to the ion formula $\\mathrm{C}_8\\mathrm{H}_{11}\\mathrm{N}_4\\mathrm{O}_2^+$?',
+        hint: 'Subtract one proton ($\\mathrm{H}^+$, $1.0073\\,\\mathrm{Da}$) before computing neutral IHD; remember each extra monovalent $\\mathrm{H}$ subtracts $\\tfrac{1}{2}$ from the formula.',
         solutionSteps: [
-          'For neutral $\\mathrm{C}_8\\mathrm{H}_{10}\\mathrm{N}_4\\mathrm{O}_2$: $\\mathrm{IHD} = 8 + \\frac{4}{2} - \\frac{10}{2} + 1 = 8 + 2 - 5 + 1 = 6$. This is an integer consistent with a closed-shell molecule (2 fused rings + 2 $\\mathrm{C{=}O}$ + 1 $\\mathrm{C{=}C}$ + 1 $\\mathrm{C{=}N}$ = $6$).',
-          'Nominal mass $M = 8(12) + 10(1) + 4(14) + 2(16) = 96 + 10 + 56 + 32 = 194$ (even), matching even nitrogen count ($n=4$). Adding $\\mathrm{Na}^+$ ($23$) gives $217$ (odd); the prompt’s $195.0877$ is actually $[\\mathrm{M}+\\mathrm{H}]^+$ ($194 + 1 = 195$), NOT $[\\mathrm{M}+\\mathrm{Na}]^+$! Checking mass parity catches the wrong adduct immediately.',
-          'Treating $\\mathrm{Na}$ as monovalent ($x_{\\mathrm{Na}} = 1$) erroneously shifts IHD by $-1/2$ to $5.5$, a red flag for an odd-electron/charged species.',
+          '(a) Removing $\\mathrm{H}^+$ yields neutral caffeine $\\mathrm{C}_8\\mathrm{H}_{10}\\mathrm{N}_4\\mathrm{O}_2$. Its nominal mass is $M = 8(12) + 10(1) + 4(14) + 2(16) = 194$ (even), matching its even nitrogen count ($n = 4$). The protonated ion $[\\mathrm{M}+\\mathrm{H}]^+$ lies at $194.0804 + 1.0073 = 195.0877$ (odd $m/z$ for an even-electron ion with even $N$).',
+          'Neutral IHD: $\\mathrm{IHD} = 8 + \\frac{4}{2} - \\frac{10}{2} + 1 = 8 + 2 - 5 + 1 = 6$, an integer consistent with a closed-shell molecule (2 fused rings + 2 $\\mathrm{C{=}O}$ + 1 $\\mathrm{C{=}C}$ + 1 $\\mathrm{C{=}N}$ = $6$).',
+          '(b) Applying the formula directly to the protonated ion $\\mathrm{C}_8\\mathrm{H}_{11}\\mathrm{N}_4\\mathrm{O}_2^+$ gives $\\mathrm{IHD} = 8 + \\frac{4}{2} - \\frac{11}{2} + 1 = 5.5$. The half-integer value reflects the extra $\\mathrm{H}^+$ on the ion formula, NOT a radical.',
         ],
-        answer: '$\\mathrm{IHD} = 6$ (even $M=194$, even $N=4$); the peak $195.0877$ is $[\\mathrm{M}+\\mathrm{H}]^+$, and including monovalent $\\mathrm{Na}$ gives erroneous $\\mathrm{IHD} = 5.5$.',
+        answer: '(a) Neutral caffeine has $\\mathrm{IHD} = 6$ ($M = 194$, even $N = 4$); (b) applying the formula directly to $\\mathrm{C}_8\\mathrm{H}_{11}\\mathrm{N}_4\\mathrm{O}_2^+$ gives $5.5$.',
       },
       {
         id: 'ihd_p2',
@@ -63,7 +63,7 @@ export const CHEM_PHYSICS_AND_PROBLEMS: Record<string, ExtraConceptContent> = {
         title: 'Chemical vs. magnetic equivalence condition',
         equation: '\\sigma_i = \\sigma_j \\;\\text{(chemical)} \\quad \\text{vs.} \\quad \\sigma_i = \\sigma_j \\;\\text{AND}\\; J_{ik} = J_{jk}\\;\\forall k \\;\\text{(magnetic)}',
         explanation:
-          'In *para*-dichlorobenzene or 1,2-disubstituted *o*-dichlorobenzene, mirror/rotation symmetry forces $\\sigma_1 = \\sigma_2$ for adjacent protons, yet $J_{13} \\neq J_{23}$ (*meta* vs. *para*). The spins remain chemically equivalent but magnetically inequivalent, producing second-order $\\mathrm{AA\'BB\'}$ spectra.',
+          'In *para*-disubstituted benzenes with two different substituents (or *o*-dichlorobenzene), symmetry forces chemical equivalence ($\\sigma_1 = \\sigma_2$) for symmetry-related protons, yet $J_{13} \\neq J_{23}$ (*ortho* vs. *para*). The spins remain chemically equivalent but magnetically inequivalent, producing second-order $\\mathrm{AA\'BB\'}$ spectra. (By contrast, symmetric *para*-dichlorobenzene has all four protons equivalent and gives a single singlet.)',
       },
     ],
     olympiadProblems: [
@@ -168,15 +168,15 @@ export const CHEM_PHYSICS_AND_PROBLEMS: Record<string, ExtraConceptContent> = {
         id: 'vt_p1',
         difficulty: 'Standard',
         prompt:
-          'The two $\\mathrm{N{-}CH_3}$ singlets of DMF (dimethylformamide) are separated by $\\Delta\\delta = 0.16\\,\\mathrm{ppm}$ at $300\\,\\mathrm{MHz}$ and coalesce at $T_c = 385\\,\\mathrm{K}$. Calculate the C–N rotational barrier $\\Delta G^\\ddagger$ using the Eyring relation $\\Delta G^\\ddagger = RT_c(23.76 + \\ln(T_c/k_c))$ (in $\\mathrm{kJ\\,mol^{-1}}$).',
+          'The two $\\mathrm{N{-}CH_3}$ singlets of DMF (dimethylformamide) are separated by $\\Delta\\delta = 0.16\\,\\mathrm{ppm}$ at $300\\,\\mathrm{MHz}$ and coalesce at $T_c = 421\\,\\mathrm{K}$. Calculate the C–N rotational barrier $\\Delta G^\\ddagger$ using the Eyring relation $\\Delta G^\\ddagger = RT_c(23.76 + \\ln(T_c/k_c))$ (in $\\mathrm{kJ\\,mol^{-1}}$).',
         hint: 'Convert $\\Delta\\delta$ to $\\mathrm{Hz}$ first: $\\Delta\\nu = \\Delta\\delta \\times 300\\,\\mathrm{MHz}$.',
         solutionSteps: [
           '$\\Delta\\nu = 0.16 \\times 300 = 48\\,\\mathrm{Hz}$.',
           'At coalescence: $k_c = \\frac{\\pi(48)}{\\sqrt{2}} \\approx 106.6\\,\\mathrm{s}^{-1}$.',
-          '$\\ln(T_c / k_c) = \\ln(385 / 106.6) = \\ln(3.61) \\approx 1.284$.',
-          '$\\Delta G^\\ddagger = 8.314 \\times 385 \\times (23.76 + 1.284) = 3201 \\times 25.044 \\approx 80.2\\,\\mathrm{kJ\\,mol^{-1}}$.',
+          '$\\ln(T_c / k_c) = \\ln(421 / 106.6) = \\ln(3.948) \\approx 1.373$.',
+          '$\\Delta G^\\ddagger = 8.314 \\times 421 \\times (23.76 + 1.373) = 3500 \\times 25.133 \\approx 88.0\\,\\mathrm{kJ\\,mol^{-1}}$.',
         ],
-        answer: '$k_c \\approx 107\\,\\mathrm{s}^{-1}$ and $\\Delta G^\\ddagger \\approx 80.2\\,\\mathrm{kJ\\,mol^{-1}}$ (classic partial double-bond amide rotation barrier).',
+        answer: '$k_c \\approx 107\\,\\mathrm{s}^{-1}$ and $\\Delta G^\\ddagger \\approx 88.0\\,\\mathrm{kJ\\,mol^{-1}}$ (matching the literature DMF amide rotation barrier of $\\sim 85\\text{–}88\\,\\mathrm{kJ\\,mol^{-1}}$).',
       },
     ],
   },
@@ -219,7 +219,7 @@ export const CHEM_PHYSICS_AND_PROBLEMS: Record<string, ExtraConceptContent> = {
         title: 'Two-level degenerate perturbation matrix',
         equation: '\\mathbf{H} = \\begin{pmatrix} \\nu_1 & W \\\\ W & \\nu_2 \\end{pmatrix} \\implies \\nu_\\pm = \\frac{\\nu_1 + \\nu_2}{2} \\pm \\frac{1}{2}\\sqrt{(\\nu_1 - \\nu_2)^2 + 4W^2}',
         explanation:
-          'Anharmonic cubic terms ($g_{ijk} Q_i Q_j Q_k$) couple a fundamental $\\nu_1$ with an overtone $2\\nu_b$ or combination band of identical symmetry. Diagonalizing $\\mathbf{H}$ gives exact energy repulsion and eigenvectors $|\\pm\\rangle = c_1|\\nu_1\\rangle \\pm c_2|\\nu_2\\rangle$, transferring bright intensity $|c_1|^2$ to both states.',
+          'Anharmonic cubic terms ($g_{ijk} Q_i Q_j Q_k$) couple a fundamental $\\nu_1$ with an overtone $2\\nu_b$ or combination band of identical symmetry. Diagonalizing $\\mathbf{H}$ gives exact energy repulsion and orthogonal mixed states $c_1|\\nu_1\\rangle + c_2|\\nu_2\\rangle$ and $c_2|\\nu_1\\rangle - c_1|\\nu_2\\rangle$, transferring bright intensity to both states.',
       },
       {
         title: 'Harmonic diatomic reduced-mass scaling',
@@ -291,14 +291,15 @@ export const CHEM_PHYSICS_AND_PROBLEMS: Record<string, ExtraConceptContent> = {
         id: 'ms_p1',
         difficulty: 'Standard',
         prompt:
-          'An organic compound exhibits molecular-ion peaks at $m/z = 186, 188, 190$ with relative intensities $100 : 195 : 95$, and an $M+1$ peak at $m/z = 187$ with intensity $6.6$. Determine the halogen composition and approximate carbon count.',
-        hint: 'Match $1:2:1$ at $M, M+2, M+4$ to the binomial expansion of two bromines; remember $M+1 / M \\approx 0.0107\\,n_C$.',
+          'An organic compound exhibits molecular-ion peaks at $m/z = 186, 188, 190$ with relative intensities $100 : 195 : 95$, and an $M+1$ peak at $m/z = 187$ with relative intensity $2.2$ (normalized to $M = 100$). Determine the molecular formula.',
+        hint: 'Match $1:2:1$ at $M, M+2, M+4$ to the binomial expansion of two bromines; remember $(M+1)/M \\approx 0.0108\\,n_C$.',
         solutionSteps: [
-          'Peak ratio $100 : 195 : 95 \\approx 1 : 2 : 1$ spaced by $2\\,\\mathrm{Da}$ matches **two bromine atoms** ($\\mathrm{Br}_2$: $(0.507 + 0.493 x^2)^2 = 0.257 + 0.500 x^2 + 0.243 x^4$, normalized $100 : 195 : 95$).',
-          'Carbon count from $M+1$: $n_C \\approx \\frac{6.6}{1.07} \\approx 6.2 \\implies n_C = 6$.',
-          'Check remaining mass: $186 - 2(79) - 6(12) = 186 - 158 - 72 = -44$? Wait—check carefully! $2(79) = 158$; $186 - 158 = 28$. Two carbons ($24$) + $4$ hydrogens ($4$) = $28$! Here $6.6$ means $M+1$ was measured relative to the base peak ($M+2 = 195$), wait: $6.6 / 100 \\implies$ if total $M = 186$ has $n_C = 2$ ($\\mathrm{C}_2\\mathrm{H}_4\\mathrm{Br}_2$, 1,2-dibromoethane, $M = 186$), its $M+1$ is $2.1\%$ of $M$, not $6.6\%$. This illustrates why $n_C$ must be cross-checked against total remaining mass!',
+          'The $100 : 195 : 95$ ($\\approx 1 : 2 : 1$) triplet spaced by $2\\,\\mathrm{Da}$ matches **two bromine atoms** ($\\mathrm{Br}_2$: $(0.5069 + 0.4931 x^2)^2 = 0.2569 + 0.4999 x^2 + 0.2431 x^4$, normalized to $100 : 195 : 95$).',
+          'Carbon count from $M+1$: $n_C \\approx \\frac{2.2}{1.08} \\approx 2.0 \\implies n_C = 2$.',
+          'Remaining mass for hydrogens: $186 - 2(79) - 2(12) = 186 - 158 - 24 = 4 \\implies n_H = 4$.',
+          'Check consistency: $\\mathrm{C}_2\\mathrm{H}_4\\mathrm{Br}_2$ has monoisotopic mass $186$ (even, $N=0$), $\\mathrm{IHD} = 2 - 6/2 + 1 = 0$, and predicted $(M+1)/M = 2(1.07/98.93) \\approx 2.16\\,\\% \\approx 2.2\\,\\%$.',
         ],
-        answer: 'Contains $\\mathrm{Br}_2$ ($1:2:1$ envelope). Note that checking remaining mass ($186 - 158 = 28\\,\\mathrm{Da}$) immediately constrains $n_C \\le 2$ (e.g., $\\mathrm{C}_2\\mathrm{H}_4\\mathrm{Br}_2$), flagging the $6.6$ value as an over-estimate or co-eluting interference.',
+        answer: '$\\mathrm{C}_2\\mathrm{H}_4\\mathrm{Br}_2$ (two bromines, two carbons, four hydrogens).',
       },
     ],
   },

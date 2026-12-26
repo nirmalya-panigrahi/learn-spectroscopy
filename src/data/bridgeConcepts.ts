@@ -41,11 +41,11 @@ export const BRIDGE_CONCEPTS_CHEM: Omit<UnifiedConcept, 'index' | 'totalInDiscip
     modality: '2D NMR / NOE',
     title: '2D NMR Correlation Maps (COSY, HSQC, HMBC) & NOE Proximity',
     statement:
-      'Two-dimensional NMR maps scalar $J$-couplings along orthogonal frequency axes to establish exact atom connectivity, while the Nuclear Overhauser Effect (NOE) probes direct through-space dipolar relaxation scaling steeply as $r^{-6}$.',
+      'Two-dimensional NMR maps scalar $J$-couplings along orthogonal frequency axes to establish exact atom connectivity, while the Nuclear Overhauser Effect (NOE) probes direct through-space dipolar relaxation whose initial build-up rate scales steeply as $r^{-6}$.',
     keyInvariants: [
       'COSY links $^1\\mathrm{H}$–$^1\\mathrm{H}$ pairs separated by $2$–$3$ bonds via off-diagonal cross-peaks.',
       'HSQC detects direct one-bond $^1J(\\mathrm{C,H}) \\approx 125\\text{–}170\\,\\mathrm{Hz}$ links; HMBC detects long-range $^{2,3}J(\\mathrm{C,H}) \\approx 5\\text{–}10\\,\\mathrm{Hz}$ links across quaternary carbons.',
-      'NOE enhancement scales with cross-relaxation rate $\\sigma_{IS} \\propto r_{IS}^{-6}$, vanishing rapidly past $\\sim 4.5\\text{–}5\\,\\text{\\AA}$.',
+      'The initial NOE build-up rate scales with cross-relaxation rate $\\sigma_{IS} \\propto r_{IS}^{-6}$, vanishing rapidly past $\\sim 4.5\\text{–}5\\,\\text{\\AA}$.',
     ],
     boundaryLimits: [
       'Dihedral Karplus node ($^3J \\approx 0$ at $\\phi \\approx 90^\\circ$): a true three-bond neighbor can miss its COSY or HMBC cross-peak.',
@@ -58,7 +58,7 @@ export const BRIDGE_CONCEPTS_CHEM: Omit<UnifiedConcept, 'index' | 'totalInDiscip
     ],
     commonPitfalls: [
       'Treating a missing HMBC cross-peak as proof that two atoms are far apart without checking Karplus angles.',
-      'Converting a qualitative NOE peak linearly into distance instead of using the steep $r^{-6}$ law.',
+      'Converting a qualitative NOE peak linearly into distance instead of using the initial-rate $r^{-6}$ law.',
     ],
     controlsHint: ['2D experiment type', 'internuclear distance r', 'molecular tumbling time'],
     isBridge: true,
@@ -162,12 +162,12 @@ export const BRIDGE_GUIDES: Record<string, ConceptGuide> = {
 
   chem_2d_nmr_and_noe: {
     displayEquation:
-      '\\eta_{\\mathrm{NOE}} \\propto \\sigma_{IS} \\propto \\frac{1}{r_{IS}^6} \\qquad ^1J(\\mathrm{C,H}) \\approx 500\\,(\\%s\\text{-char.})',
-    equationCaption: 'Steep $r^{-6}$ through-space dipolar NOE scaling alongside the hybridization rule for one-bond HSQC couplings',
+      '\\left.\\frac{d\\eta}{dt}\\right|_{t\\to 0} \\propto \\sigma_{IS} \\propto \\frac{1}{r_{IS}^6} \\qquad ^1J(\\mathrm{C,H}) \\approx 500 \\times f_s',
+    equationCaption: 'Initial NOE build-up rate ($r^{-6}$ through-space scaling) alongside $^1J(\\mathrm{C,H}) \\approx 500 \\times s\\text{-fraction}$',
     variables: [
       { symbol: 'r_{IS}', meaning: 'Direct 3D distance between spins $I$ and $S$ through space (not along bonds).' },
-      { symbol: '\\sigma_{IS}', meaning: 'Cross-relaxation rate transferring spin polarization between neighbors.' },
-      { symbol: '^1J(\\mathrm{C,H})', meaning: 'One-bond carbon–proton coupling ($\sim 125\\,\\mathrm{Hz}$ $sp^3$, $\sim 160\\,\\mathrm{Hz}$ $sp^2$, $\sim 250\\,\\mathrm{Hz}$ $sp$).' },
+      { symbol: '\\sigma_{IS}', meaning: 'Cross-relaxation rate governing the initial NOE build-up rate.' },
+      { symbol: '^1J(\\mathrm{C,H})', meaning: 'One-bond carbon–proton coupling ($\sim 125\\,\\mathrm{Hz}$ for $sp^3$ with $f_s = 0.25$, $\sim 167\\,\\mathrm{Hz}$ $sp^2$, $\sim 250\\,\\mathrm{Hz}$ $sp$).' },
     ],
     plainSummary:
       'When 1D peaks overlap hopelessly, spreading signals onto two frequency axes turns a crowded line into a clear grid. **COSY** connects protons talking through bonds, **HSQC** attaches each proton directly to its own carbon, **HMBC** jumps $2$–$3$ bonds over silent quaternary carbons, and **NOESY** reveals which atoms sit physically close in 3D space.',

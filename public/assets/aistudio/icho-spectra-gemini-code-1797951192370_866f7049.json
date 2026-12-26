@@ -35,7 +35,7 @@
           "title": "Generalized Index of Hydrogen Deficiency and Valence Invariants",
           "statement": "For a neutral formula C_c H_h N_n O_o X_x P_p S_s, the unsaturation index IHD = c + (n + p)/2 - (h + x)/2 + 1 (treating divalent S and O as zero-net-change contributors in standard valence, and explicitly flagging hypervalent S(IV)/S(VI) or P(V) oxides as requiring oxidation-state correction).",
           "key_invariants": [
-            "Integer IHD for closed-shell neutral molecules; half-integer IHD signals an odd-electron radical or radical cation.",
+            "Integer IHD for closed-shell neutral molecules (and radical cations M+. since they share the same formula as M); half-integer IHD arises for neutral radicals or when the formula is applied directly to ions such as [M+H]+.",
             "Each ring or pi-bond adds +1 to IHD; each fused carbocyclic/heterocyclic ring adds +1 independent of bridgehead substitution.",
             "Negative constraint: an apparent IHD deficit in MS often indicates an unrecognized adduct (e.g., [M+Na]+, [M+NH4]+) or protonation state rather than a saturated cage."
           ],
@@ -76,12 +76,12 @@
           "statement": "Nuclei belonging to the same symmetry orbit under the molecular point group are chemically equivalent. Protons are enantiotopic if interchange generates an enantiomer (identical shifts in achiral media, distinct in chiral solvating agents/LANs) and diastereotopic if interchange generates a diastereomer (intrinsically distinct chemical shifts and geminal couplings).",
           "key_invariants": [
             "Chemical-shift orbit count equals the number of distinct symmetry-inequivalent nuclear sets on the NMR timescale.",
-            "C_n axes (n >= 2) render attached groups homotopic; sigma planes or inversion centers (S_n) render pairs enantiotopic.",
+            "C_n axes (n >= 2) render attached groups homotopic; sigma planes or inversion centers (S_n) render pairs enantiotopic only when no proper C_n axis swaps them.",
             "Presence of a stereocenter is neither necessary nor sufficient for diastereotopicity (e.g., achiral 1,2-disubstituted cyclopropanes or substituted cyclohexanes can have diastereotopic CH2 groups)."
           ],
           "degenerate_boundary_limits": [
-            "Accidental magnetic equivalence: chemically equivalent nuclei can still be magnetically inequivalent (AA'BB' vs A2B2) if their couplings to a third nucleus differ.",
-            "Fast conformational averaging: prochiral/diastereotopic-looking conformations can average to apparent homotopicity if rapid enantiomerization interconverts them (e.g., pyramidal nitrogen inversion, though usually slow on NMR scale when protonated/bridged)."
+            "Magnetic inequivalence: chemically equivalent nuclei can still be magnetically inequivalent (AA'BB' vs A2B2) if their couplings to a third nucleus differ.",
+            "Fast conformational averaging: prochiral/diastereotopic-looking conformations can average to apparent enantiotopicity if rapid enantiomerization interconverts mirror-image shapes (e.g., nitrogen inversion is usually fast in simple amines and slow in cases such as aziridines or bridged/protonated amines)."
           ],
           "draggable_visual_controls": [
             {
@@ -121,13 +121,13 @@
           "title": "Karplus Equation, Substituent Electronegativity, and Conformer Weighting",
           "statement": "Vicinal coupling constants 3J(H,H) vary with the H-C-C-H dihedral angle phi according to a cosine-squared relationship (3J = A cos^2(phi) + B cos(phi) + C, modulated by electronegative substituents and orientation), and observed couplings reflect Boltzmann-weighted conformer populations when exchange is fast.",
           "key_invariants": [
-            "Antiperiplanar (phi ~ 180 deg) gives the largest 3J (typically 9-13 Hz); gauche (phi ~ 60 deg) is smaller (typically 2-5 Hz); near 90 deg reaches a minimum.",
+            "Antiperiplanar (phi ~ 180 deg) gives the largest 3J (~10 Hz with the site's alkane constants, and ~8 Hz at 0 deg); gauche (phi ~ 60 deg) is smaller (~2.8 Hz); near 90 deg reaches a minimum (~1.4 Hz).",
             "Observed 3J_obs = sum_i(p_i * 3J_i) in the fast-exchange limit.",
-            "Negative constraint: absence of a large trans-diaxial 3J in a six-membered ring argues against a chair with both substituents axial, unless ring-flipping is frozen in a skew-boat or substituent electronegativity suppresses J."
+            "Negative constraint: absence of a large trans-diaxial 3J in a six-membered ring argues against a chair with both substituents equatorial (where the two protons are trans-diaxial), unless substituent electronegativity suppresses J or conformational averaging dominates."
           ],
           "degenerate_boundary_limits": [
-            "Fast conformational averaging: equal-energy chair flip averages axial/equatorial couplings to (J_aa + 2 J_ae)/3, erasing naive stereochemical assignments.",
-            "Dihedral degeneracy: 3J = 4-5 Hz can correspond to either ~55 deg or ~120 deg; requires NOE/ROE or 13C-1H coupling constraints to break ambiguity."
+            "Fast conformational averaging: in a 50:50 chair flip, trans hydrogens average to (J_aa + J_ee)/2 and cis hydrogens average to (J_ae + J_ea)/2, erasing naive single-conformer assignments.",
+            "Dihedral degeneracy: with the site's constants, 3J = 4.5 Hz matches about 45 deg and 124 deg; requires NOE/ROE or 13C-1H coupling constraints to break ambiguity."
           ],
           "draggable_visual_controls": [
             {
@@ -161,7 +161,7 @@
           "statement": "When |delta_A - delta_B| / J_AB is large (typically > 6-10 in Hz/J), first-order Pascal trees hold; as delta_nu / J decreases toward 0, eigenstates mix, outer lines shrink while inner lines grow (roofing), and strongly coupled AA'BB' or A2B2 systems produce symmetric patterns that resist naive n+1 counting.",
           "key_invariants": [
             "Total integrated intensity is conserved across roofing distortions; line positions shift from naive chemical-shift centers.",
-            "In an AB quartet, the four lines follow frequencies determined by delta_nu and J, with inner-to-outer intensity ratio (delta_nu + J)/(delta_nu - J) when resolved.",
+            "In an AB quartet, the inner-to-outer intensity ratio is (D + J)/(D - J), where D = sqrt(delta_nu^2 + J^2), and each true shift is the quartet centre +/- delta_nu/2.",
             "Negative constraint: a single apparent doublet or triplet in a para-disubstituted benzene does not prove absence of coupling; it can reflect near-zero delta_nu or strong-coupling collapse."
           ],
           "degenerate_boundary_limits": [
@@ -190,14 +190,14 @@
           ],
           "common_pitfalls": [
             "Reading chemical shifts as the exact midpoint of a strongly skewed AB quartet.",
-            "Assuming higher MHz always turns a second-order pattern into first-order (J stays constant in Hz while delta_nu scales linearly with B0)."
+            "Assuming higher MHz always turns a second-order pattern into first-order (higher B0 does not remove magnetic inequivalence, though J stays constant in Hz while delta_nu scales linearly with B0)."
           ]
         },
         {
           "id": "dynamic_exchange_and_tautomerism",
           "modality": "1H/13C NMR",
           "title": "Site Exchange Broadening, Coalescence, and Tautomeric Averaging",
-          "statement": "Two-site exchange between populations p_A and p_B separated by delta_omega transitions from sharp doublets (k << delta_omega) through coalescence broadening (k_c ~ pi * delta_omega / sqrt(2) for equal populations) to a population-weighted sharp average (k >> delta_omega).",
+          "statement": "Two-site exchange between populations p_A and p_B separated by delta_nu (in Hz) transitions from two separate sharp peaks (k << delta_nu) through coalescence broadening (k_c = pi * delta_nu / sqrt(2) for equal populations) to a population-weighted sharp average (k >> delta_nu).",
           "key_invariants": [
             "Exchange-averaged shift delta_obs = p_A * delta_A + p_B * delta_B in the fast-exchange limit.",
             "Eyring barrier estimates (Delta G^ddagger) depend on both T_c and delta_nu; larger field separation raises T_c for the same barrier.",
@@ -243,7 +243,7 @@
           "id": "ir_selection_and_mutual_exclusion",
           "modality": "IR",
           "title": "Dipole Selection Rules, Centrosymmetric Exclusion, and Mode Coupling",
-          "statement": "A fundamental vibration is IR-active only if it produces a nonzero change in electric dipole moment (d(mu)/dQ != 0). In molecules with a center of inversion (i), gerade modes are Raman-active/IR-inactive and ungerade modes are IR-active/Raman-inactive (rule of mutual exclusion).",
+          "statement": "A fundamental vibration is IR-active only if it produces a nonzero change in electric dipole moment (d(mu)/dQ != 0). In molecules with a center of inversion (i), only gerade modes can be Raman-active (IR-inactive) and only ungerade modes can be IR-active (Raman-inactive); some modes are active in neither (rule of mutual exclusion).",
           "key_invariants": [
             "Nonlinear N-atom molecules have 3N - 6 vibrational fundamentals (3N - 5 for linear).",
             "Coupled oscillators split into in-phase and out-of-phase normal modes (e.g., symmetric vs antisymmetric stretches of CO2 or anhydrides).",
@@ -278,7 +278,7 @@
           "statement": "When an overtone or combination band lies close in energy to a fundamental of the same symmetry species, anharmonic coupling repels and splits them into a Fermi doublet; isotopic substitution shifts frequencies approximately as sqrt(mu_orig / mu_iso) for isolated oscillators.",
           "key_invariants": [
             "Coupling pushes the two interacting states apart relative to their unperturbed positions and shares intensity from the allowed fundamental into the dark overtone/combination.",
-            "Reductive mass scaling (nu_iso / nu_orig ~ sqrt(mu_orig / mu_iso)) predicts D/H, 13C/12C, and 18O/16O shifts.",
+            "Reduced mass scaling (nu_iso / nu_orig ~ sqrt(mu_orig / mu_iso)) predicts D/H, 13C/12C, and 18O/16O shifts (e.g., C-D / C-H ~ 0.73, shifting 3000 cm^-1 to ~2200 cm^-1).",
             "Negative constraint: a split carbonyl or C-H band does not automatically prove two chemically distinct functional groups."
           ],
           "degenerate_boundary_limits": [
@@ -324,7 +324,7 @@
           "statement": "Electronic transition intensity scales with the square of the transition dipole moment; symmetry-forbidden or poorly overlapping n->pi* bands have low molar absorptivity (epsilon), whereas allowed pi->pi* bands have high epsilon and shift red with conjugation length unless twisted out of planarity.",
           "key_invariants": [
             "Orthogonal n and pi orbitals reduce spatial overlap, keeping n->pi* epsilon small even when energetically accessible.",
-            "Bathochromic shift with conjugation narrows the HOMO-LUMO gap; sterically enforced twist (cos^2(theta) overlap attenuation) blue-shifts and lowers epsilon.",
+            "Bathochromic shift with conjugation narrows the HOMO-LUMO gap; sterically enforced twist reduces orbital overlap with cos(theta) (and absorption strength roughly with cos^2(theta)), blue-shifting lambda_max and lowering epsilon.",
             "Negative constraint: a high-IHD molecule with many pi bonds need not absorb in the visible range if chromophores are cross-conjugated or electronically isolated."
           ],
           "degenerate_boundary_limits": [
@@ -369,9 +369,9 @@
           "title": "Isotope-Ratio Conservation, Charge-State Spacing, and Adduct Ladders",
           "statement": "Observed m/z spacing between isotopologue peaks equals 1/z (z = charge state), and relative abundances follow the convolution of natural isotopic distributions across all atoms in the observed ion (including adducts and fragments).",
           "key_invariants": [
-            "M+1 and M+2 ratios scale with atom counts and natural abundances (e.g., 81Br/79Br ~ 0.97:1, 37Cl/35Cl ~ 0.32:1, 13C ~ 1.1% per carbon).",
+            "For small estimates, (M+2)/M ~ 0.32 n_Cl + 0.97 n_Br + 0.045 n_S (two or more halogens require the full binomial pattern), and 13C contributes ~1.1% per carbon to M+1.",
             "For multiply charged ions, spacing delta(m/z) = 1.003/z directly reveals z before mass calculation.",
-            "Negative constraint: an M+2 doublet does not automatically prove Br or Cl if sulfur (34S ~ 4.2%) or two oxygens/silicons/co-eluting ions are present."
+            "Negative constraint: an M+2 peak does not automatically prove Br or Cl if sulfur (34S ~ 4.25%), silicon, or co-eluting ions are present (note two oxygen atoms give only ~0.4% and cannot look like Cl or Br)."
           ],
           "degenerate_boundary_limits": [
             "Overlapping adducts and fragments: [M+H]+, [M+Na]+ (+22.99), [M+K]+ (+38.96), and [M+NH4]+ (+18.03) can mask the true M+2 isotope envelope.",
@@ -408,7 +408,7 @@
           "title": "McLafferty, Retro-Diels-Alder, and Competing Neutral-Loss Pathways",
           "statement": "Characteristic EI/CID fragmentation ladders arise from geometrically accessible cyclic transition states (e.g., six-membered gamma-H transfer in McLafferty rearrangements, concerted retro-Diels-Alder cleavage of cyclohexenes) whose relative intensities reflect activation barriers and ion stability.",
           "key_invariants": [
-            "McLafferty rearrangement requires a carbonyl/unsaturated acceptor and a gamma-hydrogen on a conformationally accessible chain; it yields an even-electron radical-cation alkene neutral loss and an odd-electron enol/carbonyl ion.",
+            "McLafferty rearrangement requires a carbonyl/unsaturated acceptor and a gamma-hydrogen on a conformationally accessible chain; it loses a neutral alkene and leaves an odd-electron enol/carbonyl radical cation (without changing odd/even m/z parity).",
             "Retro-Diels-Alder fragments cyclohexene rings into diene + dienophile partners, directly locating unsaturation inside a ring.",
             "Negative constraint: absence of a diagnostic McLafferty peak does not rule out a ketone/ester if steric lock prevents the six-membered transition state."
           ],

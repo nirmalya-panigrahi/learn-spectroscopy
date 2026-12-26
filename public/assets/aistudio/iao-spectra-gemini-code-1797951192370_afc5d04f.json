@@ -45,7 +45,7 @@
             "Integrated bolometric flux F_bol = integral(F_nu d_nu) = integral(F_lambda d_lambda) is representation-invariant"
           ],
           "degenerate_boundary_limits": [
-            "Rayleigh-Jeans limit (h*nu << k*T): B_nu proportional to nu^2 while B_lambda proportional to lambda^(-4), preserving the same slope index magnitude with opposite sign",
+            "Rayleigh-Jeans limit (h*nu << k*T): log-log slopes are +2 for B_nu (proportional to nu^+2) and -4 for B_lambda (proportional to lambda^-4)",
             "Wien tail (h*nu >> k*T): exponential cutoff dominates power-law differences, compressing apparent peak separation",
             "Bolometric-to-band ratio collapses when filter width approaches zero or falls far outside the SED peak"
           ],
@@ -68,7 +68,7 @@
           "name": "Thermal, Synchrotron, and Bremsstrahlung Composite SEDs",
           "statement": "Multi-band sources combine distinct emission mechanisms whose dominance swaps across frequency; inferring radius or magnetic field requires separating overlapping components.",
           "key_invariants": [
-            "Bolometric luminosity scaling L_bol = 4 * pi * d_L^2 * F_bol / (1 + z)^2 (check convention with luminosity distance definition)",
+            "Bolometric luminosity scaling L = 4 * pi * d_L^2 * F with luminosity distance d_L",
             "Optically thin synchrotron slope alpha_thin = -(p - 1)/2 locked to electron index p",
             "Thermal bremsstrahlung high-frequency cutoff exp(-h*nu / (k*T_e)) independent of emission measure"
           ],
@@ -170,7 +170,7 @@
           ],
           "degenerate_boundary_limits": [
             "Core saturation plateau: a 10x change in column density yields minimal W_lambda change, causing severe abundance underestimates",
-            "Blackbody line-center saturation (absorption): residual intensity floors at I_c * exp(-tau_source), never strictly zero if thermal emission fills the core",
+            "Thermal line-center saturation (absorption): in thermal gas, the centre of a saturated line levels off at the source function S_nu (e.g., B_nu(T)), never strictly zero if thermal emission fills the core",
             "Unresolved saturated doublet: W_blend < W_1 + W_2 due to overlapping optical depth"
           ],
           "draggable_visual_controls": [
@@ -227,7 +227,7 @@
           "key_invariants": [
             "Wavelength ratio lock: lambda_obs,A / lambda_obs,B = lambda_rest,A / lambda_rest,B is invariant under z",
             "Doppler factor delta = [gamma * (1 - beta * cos(theta))]^(-1)",
-            "Boosted flux density for power-law jet: F_nu,obs = delta^(p - alpha_convention) * F_nu,emit (verify sign convention explicitly)"
+            "Boosted flux density for power-law jet (F_nu proportional to nu^alpha): delta^(3 - alpha) for a moving blob and delta^(2 - alpha) for a steady jet"
           ],
           "degenerate_boundary_limits": [
             "Single-line ambiguity: one isolated emission line cannot separate z from rest-frame transition identity without a second feature or continuum break",

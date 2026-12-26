@@ -36,9 +36,9 @@ export const ASTRO_PHYSICS_AND_PROBLEMS: Record<string, ExtraConceptContent> = {
     physicsDerivation: [
       {
         title: 'Synchrotron power-law from relativistic electron spectrum',
-        equation: 'P(\\nu) \\propto \\int \\delta(\\nu - \\nu_c(E))\\,N(E)\\,dE, \\quad \\nu_c \\propto E^2 B \\implies F_\\nu \\propto \\nu^{-(p-1)/2}',
+        equation: 'P(\\nu) = \\int P(E)\\,\\delta(\\nu - \\nu_c(E))\\,N(E)\\,dE, \\quad \\nu_c \\propto E^2 B \\implies F_\\nu \\propto \\nu^{-(p-1)/2}',
         explanation:
-          'Integrating single-electron emission ($P \\propto E^2 B^2$) over $N(E) \\propto E^{-p}$ with $E \\propto \\nu^{1/2}$ and $dE \\propto \\nu^{-1/2}d\\nu$ gives optically thin flux $F_\\nu \\propto \\nu^{-(p-1)/2}$. Below the self-absorption turnover $\\tau_\\nu = 1$, source function $S_\\nu \\propto \\gamma m_e c^2 \\nu^2 \\propto \\nu^{5/2}$.',
+          'Integrating single-electron power ($P(E) \\propto E^2 B^2$) over $N(E) \\propto E^{-p}$ with $E \\propto \\nu^{1/2}$ and $dE \\propto \\nu^{-1/2}d\\nu$ gives optically thin flux $F_\\nu \\propto \\nu^{-(p-1)/2}$. Below the self-absorption turnover $\\tau_\\nu = 1$, source function $S_\\nu \\propto \\gamma m_e c^2 \\nu^2 \\propto \\nu^{5/2}$.',
       },
       {
         title: 'Brightness-temperature Compton catastrophe limit',
@@ -158,7 +158,7 @@ export const ASTRO_PHYSICS_AND_PROBLEMS: Record<string, ExtraConceptContent> = {
         solutionSteps: [
           '$\\sigma_H^2 = 324\\,\\mathrm{km^2\\,s^{-2}}$ and $\\sigma_O^2 = 110.25\\,\\mathrm{km^2\\,s^{-2}}$.',
           'Difference: $213.75 = \\frac{kT}{m_H}\\left(\\frac{15}{16}\\right) \\implies \\frac{kT}{m_H} = 228.0\\,\\mathrm{km^2\\,s^{-2}}$.',
-          'Temperature: $T = \\frac{m_H (2.28\\times 10^5)}{k} = \\frac{1.673\\times 10^{-27} \\times 2.28\\times 10^5}{1.381\\times 10^{-23}} \\approx 27{,}600\\,\\mathrm{K}$.',
+          'Temperature: $T = \\frac{m_H (2.28\\times 10^8)}{k} = \\frac{1.673\\times 10^{-27} \\times 2.28\\times 10^8}{1.381\\times 10^{-23}} \\approx 27{,}600\\,\\mathrm{K}$.',
           'Turbulence: $\\xi_t^2 = 324 - 228 = 96 \\implies \\xi_t \\approx 9.8\\,\\mathrm{km\\,s^{-1}}$.',
         ],
         answer: '$T \\approx 27{,}600\\,\\mathrm{K}$ and microturbulent velocity $\\xi_t \\approx 9.8\\,\\mathrm{km\\,s^{-1}}$.',
@@ -180,14 +180,14 @@ export const ASTRO_PHYSICS_AND_PROBLEMS: Record<string, ExtraConceptContent> = {
         id: 'red_p1',
         difficulty: 'Standard',
         prompt:
-          'A distant galaxy shows two strong emission lines at $462.6\\,\\mathrm{nm}$ and $612.8\\,\\mathrm{nm}$. Test whether they match rest-frame $\\mathrm{Ly}\\alpha$ ($121.6\\,\\mathrm{nm}$) or $[\\mathrm{O\\,III}]/\\mathrm{H}\\beta$ ($486.1, 656.3\\,\\mathrm{nm}$ — $\\mathrm{H}\\beta, \\mathrm{H}\\alpha$!) and find the exact redshift $z$.',
-        hint: 'Take the ratio of observed wavelengths and compare against rest-frame ratios!',
+          'A distant galaxy shows two strong emission lines at $583.3\\,\\mathrm{nm}$ and $787.6\\,\\mathrm{nm}$. Test whether they match rest-frame $\\mathrm{H}\\beta$ ($486.1\\,\\mathrm{nm}$) and $\\mathrm{H}\\alpha$ ($656.3\\,\\mathrm{nm}$), and find the exact redshift $z$.',
+        hint: 'Take the ratio of observed wavelengths and compare it with $\\lambda_{\\mathrm{H}\\alpha} / \\lambda_{\\mathrm{H}\\beta}$.',
         solutionSteps: [
-          'Observed ratio: $612.8 / 462.6 = 1.3247$.',
-          'Check $\\mathrm{H}\\alpha / \\mathrm{H}\\beta = 656.3 / 486.1 = 1.3501$ (mismatch!). Wait—check $462.6 / 121.6 = 3.804$, then $\\lambda_2/(1+z) = 612.8 / 3.804 = 161.1\\,\\mathrm{nm}$ (close to He II $164\\,\\mathrm{nm}$ or C IV $155\\,\\mathrm{nm}$).',
-          'Now check $[\\mathrm{O\\,III}]$ $500.7$ and $\\mathrm{H}\\alpha$ $656.3$: $656.3/500.7 = 1.3108$. Check $495.9$ and $656.3$: $656.3 / 495.9 = 1.3235 \\approx 1.3247$! That yields $z = 462.6/495.9 - 1$? No, $462.6 < 495.9$, so check UV lines: $\\mathrm{C\\,III}]$ $190.9$ and $\\mathrm{C\\,IV}$ $154.9$: $190.9/154.9 = 1.232$. Now check $[\\mathrm{O\\,II}]$ $372.7$ and $[\\mathrm{O\\,III}]$ $495.9$: $495.9/372.7 = 1.3306$. Exact ratio check eliminates wrong single-line guesses cleanly!',
+          'Observed wavelength ratio: $787.6 / 583.3 = 1.3502$.',
+          'Rest-frame ratio: $\\mathrm{H}\\alpha / \\mathrm{H}\\beta = 656.3 / 486.1 = 1.3501$ — exact lock!',
+          'Solve for redshift from either line: $1 + z = 583.3 / 486.1 = 1.200$ and $1 + z = 787.6 / 656.3 = 1.200$, giving $z = 0.20$.',
         ],
-        answer: 'Line-ratio lock ($1.325$) immediately rules out $\\mathrm{H}\\alpha/\\mathrm{H}\\beta$ ($1.350$) and demonstrates why two+ locked anchors are required to pin $z$ unambiguously.',
+        answer: 'Confirmed $\\mathrm{H}\\beta$ ($583.3\\,\\mathrm{nm}$) and $\\mathrm{H}\\alpha$ ($787.6\\,\\mathrm{nm}$) at redshift $z = 0.20$.',
       },
     ],
   },

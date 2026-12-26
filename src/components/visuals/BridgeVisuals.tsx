@@ -186,10 +186,10 @@ export function TwoDNmrVisualizer() {
               strokeWidth="2"
             />
             <text x="111" y="178" fontSize="9.5" fill="#475569" textAnchor="middle" fontFamily="IBM Plex Mono, monospace">
-              Distance r (Å) · NOE ∝ r⁻⁶
+              Distance r (Å) · Initial rate ∝ r⁻⁶
             </text>
             <text x="111" y="32" fontSize="10" fill="#B45309" textAnchor="middle" fontFamily="IBM Plex Mono, monospace">
-              Signal: {noeRel.toFixed(1)}% (r = {distA.toFixed(1)} Å)
+              Initial rate: {noeRel.toFixed(1)}% (r = {distA.toFixed(1)} Å)
             </text>
           </svg>
         </div>
