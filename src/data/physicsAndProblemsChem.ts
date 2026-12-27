@@ -89,7 +89,7 @@ export const CHEM_PHYSICS_AND_PROBLEMS: Record<string, ExtraConceptContent> = {
         title: 'Fermi-contact origin of vicinal $^3J$ coupling',
         equation: '^3J_{HH} \\propto \\left|\\psi_{1s}(\\mathbf{r}_A)\\right|^2 \\left|\\psi_{1s}(\\mathbf{r}_B)\\right|^2 \\sum_{n\\neq 0} \\frac{\\langle 0|\\hat{H}_{\\mathrm{FC}}|n\\rangle\\langle n|\\hat{H}_{\\mathrm{FC}}|0\\rangle}{E_0 - E_n}',
         explanation:
-          'Scalar coupling between protons travels almost exclusively through the Fermi-contact interaction—the tiny chance an electron sits directly on each proton nucleus. Second-order perturbation theory couples two $\\mathrm{C{-}H}$ bonding/antibonding orbitals across the $\\mathrm{C{-}C}$ $\\sigma$-bond. Overlap scales with $\\cos\\phi$, so its square yields the dominant $\\cos^2\\phi$ Karplus curve.',
+          'Scalar coupling between protons travels almost exclusively through the Fermi-contact interaction: the tiny chance an electron sits directly on each proton nucleus. Second-order perturbation theory couples two $\\mathrm{C{-}H}$ bonding/antibonding orbitals across the $\\mathrm{C{-}C}$ $\\sigma$-bond. Overlap scales with $\\cos\\phi$, so its square yields the dominant $\\cos^2\\phi$ Karplus curve.',
       },
       {
         title: 'Conformer Boltzmann averaging',
@@ -323,7 +323,7 @@ export const CHEM_PHYSICS_AND_PROBLEMS: Record<string, ExtraConceptContent> = {
         solutionSteps: [
           'Pentan-2-one contains a $\\gamma$-hydrogen on $\\mathrm{C}_5$. Concerted 6-membered H-transfer + $\\beta$-cleavage expels neutral ethene ($\\mathrm{C}_2\\mathrm{H}_4$, $28\\,\\mathrm{Da}$).',
           'Remaining odd-electron enol radical cation: $[\\mathrm{CH}_3\\mathrm{C(OH){=}CH}_2]^{+\\bullet}$ at $m/z = 58$.',
-          'Nitrogen Rule check: for an **odd-electron** ion with $0$ nitrogens (even $N$), nominal $m/z$ must be **even**—and $58$ is indeed even!',
+          'Nitrogen Rule check: for an **odd-electron** ion with $0$ nitrogens (even $N$), nominal $m/z$ must be **even**, and $58$ is indeed even.',
         ],
         answer: 'Loss of $\\mathrm{C}_2\\mathrm{H}_4$ ($28\\,\\mathrm{Da}$) gives enol radical cation $m/z = 58$ (even $m/z$, confirming $\\mathrm{OE}^{+\\bullet}$ with $0$ nitrogens).',
       },
@@ -390,7 +390,7 @@ export const CHEM_PHYSICS_AND_PROBLEMS: Record<string, ExtraConceptContent> = {
           'Note that $15.6^{1/6} = e^{\\ln(15.6)/6} = e^{2.747/6} = e^{0.458} \\approx 1.58$.',
           'Therefore $r_{AC} \\approx 2.20 \\times 1.58 \\approx 3.48\\,\\text{\\AA}$.',
         ],
-        answer: '$r_{AC} \\approx 3.48\\,\\text{\\AA}$ — notice how a $15.6\\times$ drop in signal corresponds to only a $1.58\\times$ increase in distance!',
+        answer: '$r_{AC} \\approx 3.48\\,\\text{\\AA}$. Notice how a $15.6\\times$ drop in signal corresponds to only a $1.58\\times$ increase in distance.',
       },
     ],
   },

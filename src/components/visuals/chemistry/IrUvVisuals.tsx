@@ -338,7 +338,7 @@ export function UvVisVisualizer() {
         />
         <SliderControl
           id="uv-et30"
-          label="Solvent polarity E_T(30)"
+          label="Solvent polarity"
           value={et30}
           min={30}
           max={63}

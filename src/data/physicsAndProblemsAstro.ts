@@ -81,7 +81,7 @@ export const ASTRO_PHYSICS_AND_PROBLEMS: Record<string, ExtraConceptContent> = {
         hint: 'Remember $g_2 / g_1 = 8 / 2 = 4$!',
         solutionSteps: [
           '(a) At $5800\\,\\mathrm{K}$, $kT = 0.500\\,\\mathrm{eV}$. $N_2/N_1 = 4\\,e^{-10.2/0.500} = 4\\,e^{-20.4} \\approx 5.5 \\times 10^{-9}$.',
-          '(b) At $9600\\,\\mathrm{K}$, $kT = 0.827\\,\\mathrm{eV}$. $N_2/N_1 = 4\\,e^{-10.2/0.827} = 4\\,e^{-12.33} \\approx 1.77 \\times 10^{-5}$ — over **$3{,}200\\times$ larger**!',
+          '(b) At $9600\\,\\mathrm{K}$, $kT = 0.827\\,\\mathrm{eV}$. $N_2/N_1 = 4\\,e^{-10.2/0.827} = 4\\,e^{-12.33} \\approx 1.77 \\times 10^{-5}$, over **$3{,}200\\times$ larger**.',
         ],
         answer: '$5.5 \\times 10^{-9}$ in the Sun vs. $1.8 \\times 10^{-5}$ in Vega, explaining why A-type stars dominate Balmer absorption.',
       },
@@ -94,7 +94,7 @@ export const ASTRO_PHYSICS_AND_PROBLEMS: Record<string, ExtraConceptContent> = {
         title: 'Law of mass action for atomic ionization',
         equation: 'X_j \\rightleftharpoons X_{j+1} + e^-, \\qquad \\frac{n_{j+1}\\,n_e}{n_j} = \\frac{2\\,U_{j+1}}{U_j}\\left(\\frac{2\\pi m_e kT}{h^2}\\right)^{3/2}\\!e^{-\\chi_j/kT}',
         explanation:
-          'Equating chemical potentials $\\mu_j = \\mu_{j+1} + \\mu_e$ yields the Saha equation. The factor $\\lambda_{\\mathrm{dB}}^{-3} = (2\\pi m_e kT/h^2)^{3/2}$ counts the huge translational phase-space volume available to the freed electron, which explains why hydrogen is already $50\\%$ ionized near $kT \\approx 0.8\\,\\mathrm{eV}$—far below $\\chi_H = 13.6\\,\\mathrm{eV}$!',
+          'Equating chemical potentials $\\mu_j = \\mu_{j+1} + \\mu_e$ yields the Saha equation. The factor $\\lambda_{\\mathrm{dB}}^{-3} = (2\\pi m_e kT/h^2)^{3/2}$ counts the huge translational phase-space volume available to the freed electron, which explains why hydrogen is already $50\\%$ ionized near $kT \\approx 0.8\\,\\mathrm{eV}$, far below $\\chi_H = 13.6\\,\\mathrm{eV}$.',
       },
     ],
     olympiadProblems: [
@@ -184,7 +184,7 @@ export const ASTRO_PHYSICS_AND_PROBLEMS: Record<string, ExtraConceptContent> = {
         hint: 'Take the ratio of observed wavelengths and compare it with $\\lambda_{\\mathrm{H}\\alpha} / \\lambda_{\\mathrm{H}\\beta}$.',
         solutionSteps: [
           'Observed wavelength ratio: $787.6 / 583.3 = 1.3502$.',
-          'Rest-frame ratio: $\\mathrm{H}\\alpha / \\mathrm{H}\\beta = 656.3 / 486.1 = 1.3501$ — exact lock!',
+          'Rest-frame ratio: $\\mathrm{H}\\alpha / \\mathrm{H}\\beta = 656.3 / 486.1 = 1.3501$, so the two lines match.',
           'Solve for redshift from either line: $1 + z = 583.3 / 486.1 = 1.200$ and $1 + z = 787.6 / 656.3 = 1.200$, giving $z = 0.20$.',
         ],
         answer: 'Confirmed $\\mathrm{H}\\beta$ ($583.3\\,\\mathrm{nm}$) and $\\mathrm{H}\\alpha$ ($787.6\\,\\mathrm{nm}$) at redshift $z = 0.20$.',
@@ -236,7 +236,7 @@ export const ASTRO_PHYSICS_AND_PROBLEMS: Record<string, ExtraConceptContent> = {
         solutionSteps: [
           '(a) Color excess: $E(B-V) = 0.15 - (-0.30) = 0.45\\,\\mathrm{mag}$.',
           '(b) Visual extinction: $A_V = 3.1 \\times 0.45 = 1.40\\,\\mathrm{mag}$.',
-          '(c) True distance modulus: $m_V - M_V - A_V = 9.55 - (-4.0) - 1.40 = 12.15$. Distance: $d = 10^{(12.15 + 5)/5} = 10^{3.43} \\approx 2{,}690\\,\\mathrm{pc}$. (Forgetting dust would give $5{,}130\\,\\mathrm{pc}$ — nearly double!)',
+          '(c) True distance modulus: $m_V - M_V - A_V = 9.55 - (-4.0) - 1.40 = 12.15$. Distance: $d = 10^{(12.15 + 5)/5} = 10^{3.43} \\approx 2{,}690\\,\\mathrm{pc}$. (Forgetting dust would give $5{,}130\\,\\mathrm{pc}$, nearly double.)',
         ],
         answer: '$E(B-V) = 0.45$, $A_V = 1.40\\,\\mathrm{mag}$, and true distance $d \\approx 2.7\\,\\mathrm{kpc}$.',
       },
@@ -321,7 +321,7 @@ export const ASTRO_PHYSICS_AND_PROBLEMS: Record<string, ExtraConceptContent> = {
           '$\\lambda_0^2 = (1.565\\times 10^4)^2 = 2.449\\times 10^8\\,\\text{\\AA}^2$.',
           'Solve for $B$: $B = \\frac{1.03}{4.67\\times 10^{-13} \\times 3.0 \\times 2.449\\times 10^8} = \\frac{1.03}{3.431\\times 10^{-4}} \\approx 3{,}000\\,\\mathrm{G}$ ($0.30\\,\\mathrm{T}$).',
         ],
-        answer: '$B \\approx 3{,}000\\,\\mathrm{G}$ ($0.30\\,\\mathrm{T}$) — right in the typical sunspot umbra range!',
+        answer: '$B \\approx 3{,}000\\,\\mathrm{G}$ ($0.30\\,\\mathrm{T}$), right in the typical sunspot umbra range.',
       },
     ],
   },
