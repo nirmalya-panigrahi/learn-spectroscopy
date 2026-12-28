@@ -1,4 +1,4 @@
-import { BookOpen, Compass, LayoutGrid, Search, X } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import { MathText } from '@/src/components/MathText';
 import type { ActiveRoute, Discipline, SpectraLibrary } from '@/src/types/spectra';
 
@@ -84,8 +84,7 @@ export function ConceptSidebar({
             }}
             className={navItemClass(route.view === 'hero')}
           >
-            <Compass className="w-3.5 h-3.5 shrink-0" />
-            <span className="whitespace-nowrap">Overview</span>
+            Overview
           </button>
           <button
             type="button"
@@ -95,8 +94,7 @@ export function ConceptSidebar({
             }}
             className={navItemClass(route.view === 'guide')}
           >
-            <BookOpen className="w-3.5 h-3.5 shrink-0" />
-            <span className="whitespace-nowrap">Guide</span>
+            Guide
           </button>
         </div>
 
@@ -106,16 +104,13 @@ export function ConceptSidebar({
             onNavigate({ view: 'elements' });
             onCloseMobile();
           }}
-          className={`w-full inline-flex items-center justify-between gap-2 px-3 py-2 text-xs font-medium rounded-lg border transition-colors cursor-pointer ${
+          className={`w-full inline-flex items-center justify-between gap-2 px-3 py-2 text-xs font-medium rounded-md border transition-colors cursor-pointer ${
             route.view === 'elements'
               ? 'bg-slate-900 text-white border-slate-900'
               : 'text-slate-700 bg-white hover:bg-slate-50 border-slate-200'
           }`}
         >
-          <span className="inline-flex items-center gap-2 whitespace-nowrap">
-            <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
-            Periodic Table
-          </span>
+          <span className="whitespace-nowrap">Periodic Table</span>
           <span className="font-mono text-[10px] opacity-70 tabular-nums">118</span>
         </button>
 
@@ -134,14 +129,14 @@ export function ConceptSidebar({
 
       {/* Discipline switcher */}
       <div className="px-4 py-3 border-b border-slate-200">
-        <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
+        <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-md">
           <button
             type="button"
             onClick={() => onSwitchSidebarDiscipline('chemistry')}
-            className={`flex-1 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+            className={`flex-1 py-1.5 text-xs font-medium rounded-sm transition-colors cursor-pointer ${
               sidebarDiscipline === 'chemistry'
-                ? 'bg-white text-[#0D7A72] shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white text-[#0D7A72] border border-slate-200'
+                : 'text-slate-600 hover:text-slate-900 border border-transparent'
             }`}
           >
             Chemistry
@@ -149,10 +144,10 @@ export function ConceptSidebar({
           <button
             type="button"
             onClick={() => onSwitchSidebarDiscipline('astronomy')}
-            className={`flex-1 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+            className={`flex-1 py-1.5 text-xs font-medium rounded-sm transition-colors cursor-pointer ${
               sidebarDiscipline === 'astronomy'
-                ? 'bg-white text-[#2B4696] shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white text-[#2B4696] border border-slate-200'
+                : 'text-slate-600 hover:text-slate-900 border border-transparent'
             }`}
           >
             Astronomy
@@ -219,7 +214,7 @@ export function ConceptSidebar({
             onClick={onCloseMobile}
             aria-hidden="true"
           />
-          <aside className="relative w-72 max-w-[85vw] bg-white h-full shadow-xl border-r border-slate-200">
+          <aside className="relative w-72 max-w-[85vw] bg-white h-full border-r border-slate-300">
             {content}
           </aside>
         </div>

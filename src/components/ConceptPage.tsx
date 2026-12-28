@@ -58,14 +58,14 @@ export function ConceptPage({
   ];
 
   return (
-    <article className="flex-1 min-w-0 px-5 sm:px-8 lg:px-12 py-8 sm:py-10 max-w-5xl">
+    <article className="flex-1 min-w-0 px-5 sm:px-8 lg:px-10 py-6 sm:py-8 max-w-5xl">
 
       {/* Central Concept Title */}
-      <header className="mb-8">
+      <header className="mb-6">
         <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 leading-tight text-balance">
           <MathText text={concept.title} />
         </h1>
-        <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-[70ch]">
+        <p className="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed max-w-[68ch]">
           <MathText text={concept.statement} />
         </p>
       </header>
@@ -74,16 +74,16 @@ export function ConceptPage({
       {guide && (
         <section
           aria-label="Core equation"
-          className={`mb-8 rounded-xl border ${accentBorder} ${accentBgSoft}/60 p-5 sm:p-6`}
+          className={`mb-7 border-y ${accentBorder} ${accentBgSoft}/45 py-5 px-4 sm:px-5`}
         >
-          <div className="text-center py-2">
+          <div className="text-center py-1">
             <MathBlock latex={guide.displayEquation} />
           </div>
-          <p className="text-xs text-slate-600 text-center mt-1 mb-5">
+          <p className="text-xs text-slate-600 text-center mt-1 mb-4">
             <MathText text={guide.equationCaption} />
           </p>
 
-          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 pt-4 border-t border-slate-200/80 text-xs sm:text-sm">
+          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 pt-4 border-t border-slate-200/80 text-xs sm:text-sm">
             {guide.variables.map((v) => (
               <div key={v.symbol} className="flex items-baseline gap-2.5">
                 <dt className={`font-medium shrink-0 ${accentText}`}>
@@ -99,7 +99,7 @@ export function ConceptPage({
       )}
 
       {/* Interactive Scientific Graphic */}
-      <section aria-label="Interactive diagram" className="mb-10">
+      <section aria-label="Interactive diagram" className="mb-8">
         <div className="flex items-baseline justify-between gap-4 mb-3">
           <h2 className="font-display text-xl font-semibold text-slate-900">
             Interactive Diagram
@@ -108,7 +108,7 @@ export function ConceptPage({
             <MathText text={concept.modality} />
           </span>
         </div>
-        <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-6">
+        <div className="bg-white border-y border-slate-200 py-4 sm:py-5">
           <VisualRouter conceptId={concept.id} />
         </div>
       </section>
@@ -179,13 +179,13 @@ export function ConceptPage({
 
         {/* Tab 2: Physics & Mathematical Derivation */}
         {tab === 'physics' && guide?.physicsDerivation && (
-          <div className="space-y-6 max-w-[74ch]">
+          <div className="space-y-4 max-w-[74ch]">
             <p className="text-sm text-slate-600 leading-relaxed">
-              First-principles physical derivation behind the formula, connecting microscopic quantum mechanics or radiative physics to the measured spectrum.
+              First-principles physical derivation behind the equation.
             </p>
             <ol className="divide-y divide-slate-200">
               {guide.physicsDerivation.map((step, i) => (
-                <li key={step.title} className="py-5 first:pt-2 space-y-3">
+                <li key={step.title} className="py-5 first:pt-2 space-y-2.5">
                   <h3 className="text-sm font-semibold text-slate-900">
                     <span className={`font-mono tabular-nums mr-2 ${accentText}`}>
                       {String(i + 1).padStart(2, '0')}.
@@ -193,11 +193,11 @@ export function ConceptPage({
                     <MathText text={step.title} />
                   </h3>
                   {step.equation && (
-                    <div className={`rounded-lg border ${accentBorder} ${accentBgSoft}/45 px-4 py-3 overflow-x-auto`}>
+                    <div className={`border-l-2 ${accentBorder} ${accentBgSoft}/40 px-4 py-2 overflow-x-auto`}>
                       <MathBlock latex={step.equation} />
                     </div>
                   )}
-                  <p className="text-[15px] text-slate-700 leading-[1.7]">
+                  <p className="text-[15px] text-slate-700 leading-[1.65]">
                     <MathText text={step.explanation} />
                   </p>
                 </li>
@@ -208,48 +208,45 @@ export function ConceptPage({
 
         {/* Tab 3: Worked Olympiad Problems */}
         {tab === 'problems' && guide?.olympiadProblems && (
-          <div className="space-y-6 max-w-[76ch]">
-            <p className="text-sm text-slate-600 leading-relaxed">
-              Practice problems calibrated for {isChem ? 'IChO' : 'IAO'} spectroscopy reasoning. Try solving each prompt on paper before revealing the hint or full solution.
-            </p>
+          <div className="divide-y divide-slate-200 max-w-[76ch]">
             {guide.olympiadProblems.map((prob, idx) => {
               const hintVisible = Boolean(shownHints[prob.id]);
               const solVisible = Boolean(shownSolutions[prob.id]);
               return (
                 <div
                   key={prob.id}
-                  className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4"
+                  className="py-5 first:pt-1 space-y-3.5"
                 >
-                  <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-slate-100 text-xs">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
                     <span className={`font-semibold tabular-nums ${accentText}`}>
                       Problem {idx + 1} · {prob.difficulty}
                     </span>
                     <span className="text-slate-400 font-mono">
-                      {isChem ? 'IChO' : 'IAO'} style
+                      {isChem ? 'IChO' : 'IAO'}
                     </span>
                   </div>
 
-                  <p className="text-[15px] text-slate-800 leading-[1.7]">
+                  <p className="text-[15px] text-slate-800 leading-[1.65]">
                     <MathText text={prob.prompt} />
                   </p>
 
-                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
                     <button
                       type="button"
                       onClick={() => toggleHint(prob.id)}
-                      className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200/70 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       {hintVisible ? 'Hide Hint' : 'Show Hint'}
                     </button>
                     <button
                       type="button"
                       onClick={() => toggleSolution(prob.id)}
-                      className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         solVisible
                           ? 'bg-slate-900 text-white'
                           : isChem
-                            ? 'bg-[#EBF6F5] text-[#0D7A72] hover:bg-[#D9EFECE6] border border-[#B8DFDC]'
-                            : 'bg-[#EEF2FB] text-[#2B4696] hover:bg-[#E1E8F8] border border-[#C7D4F2]'
+                            ? 'bg-[#EBF6F5] text-[#0D7A72] hover:bg-[#D9EFECE6]'
+                            : 'bg-[#EEF2FB] text-[#2B4696] hover:bg-[#E1E8F8]'
                       }`}
                     >
                       {solVisible ? 'Hide Solution' : 'Show Solution'}
@@ -257,7 +254,7 @@ export function ConceptPage({
                   </div>
 
                   {hintVisible && (
-                    <div className="rounded-lg bg-amber-50/70 border border-amber-200 p-4 text-sm text-amber-950 leading-relaxed">
+                    <div className="border-l-2 border-amber-400 bg-amber-50/70 px-4 py-3 text-sm text-amber-950 leading-relaxed">
                       <span className="font-semibold block text-xs text-amber-800 mb-1">
                         Hint
                       </span>
@@ -266,18 +263,18 @@ export function ConceptPage({
                   )}
 
                   {solVisible && (
-                    <div className={`rounded-lg border ${accentBorder} ${accentBgSoft}/45 p-4 sm:p-5 space-y-3`}>
+                    <div className={`border-l-2 ${accentBorder} ${accentBgSoft}/45 px-4 py-3.5 space-y-2.5`}>
                       <span className={`font-semibold block text-xs ${accentText}`}>
                         Worked Solution
                       </span>
-                      <ol className="space-y-2 text-sm text-slate-800 leading-relaxed list-decimal list-inside">
+                      <ol className="space-y-1.5 text-sm text-slate-800 leading-relaxed list-decimal list-inside">
                         {prob.solutionSteps.map((st, sIdx) => (
                           <li key={sIdx}>
                             <MathText text={st} />
                           </li>
                         ))}
                       </ol>
-                      <div className="pt-3 border-t border-slate-200/80 text-sm text-slate-900">
+                      <div className="pt-2.5 border-t border-slate-200/80 text-sm text-slate-900">
                         <span className="font-semibold mr-2">Final answer:</span>
                         <MathText text={prob.answer} />
                       </div>

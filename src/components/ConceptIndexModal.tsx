@@ -66,14 +66,14 @@ export function ConceptIndexModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-900/40 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-900/45"
       role="dialog"
       aria-modal="true"
       aria-label="Concept index"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl max-h-[85vh] bg-white rounded-xl border border-slate-200 shadow-xl flex flex-col overflow-hidden"
+        className="w-full max-w-3xl max-h-[85vh] bg-white rounded-lg border border-slate-300 flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
@@ -82,7 +82,7 @@ export function ConceptIndexModal({
               All Spectroscopy Concepts
             </h2>
             <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
-              {totalCount} {totalCount === 1 ? 'page' : 'pages'} · One central idea per page
+              {totalCount} {totalCount === 1 ? 'page' : 'pages'}
             </p>
           </div>
           <button
@@ -114,9 +114,9 @@ export function ConceptIndexModal({
                 key={tab}
                 type="button"
                 onClick={() => setFilter(tab)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md capitalize transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-3 py-1.5 text-xs font-medium rounded-sm capitalize transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   filter === tab
-                    ? 'bg-white text-slate-900 shadow-xs'
+                    ? 'bg-slate-900 text-white'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >

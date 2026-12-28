@@ -78,8 +78,8 @@ export function IsotopeEnvelopeVisualizer() {
                 key={z}
                 type="button"
                 onClick={() => setChargeZ(z)}
-                className={`flex-1 py-1.5 text-xs font-mono font-medium rounded-md cursor-pointer ${
-                  chargeZ === z ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
+                className={`flex-1 py-1.5 text-xs font-mono font-medium rounded-sm cursor-pointer ${
+                  chargeZ === z ? 'bg-slate-900 text-white' : 'text-slate-600'
                 }`}
               >
                 z = +{z}

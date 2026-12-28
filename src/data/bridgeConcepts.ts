@@ -142,7 +142,7 @@ export const BRIDGE_GUIDES: Record<string, ConceptGuide> = {
       { symbol: '\\tau_\\lambda', meaning: 'Natural-log optical depth used in astrophysics ($\\tau_\\lambda = 2.3026\\,A_\\lambda$).' },
     ],
     plainSummary:
-      'Every thin slice of solution absorbs the same *fraction* of remaining photons—not the same absolute number. Stacking those slices gives an exponential decay of light intensity. Taking the base-10 logarithm turns that exponential decay into a straight line proportional to concentration.',
+      'Each thin slice of solution absorbs the same *fraction* of remaining photons, not the same absolute number. Stacking those slices gives exponential decay; taking the base-10 logarithm turns it into a line proportional to concentration.',
     deepWalkthrough: [
       {
         heading: 'From differential absorption to exponential decay',
@@ -170,19 +170,19 @@ export const BRIDGE_GUIDES: Record<string, ConceptGuide> = {
       { symbol: '^1J(\\mathrm{C,H})', meaning: 'One-bond carbon–proton coupling ($\sim 125\\,\\mathrm{Hz}$ for $sp^3$ with $f_s = 0.25$, $\sim 167\\,\\mathrm{Hz}$ $sp^2$, $\sim 250\\,\\mathrm{Hz}$ $sp$).' },
     ],
     plainSummary:
-      'When 1D peaks overlap hopelessly, spreading signals onto two frequency axes turns a crowded line into a clear grid. **COSY** connects protons talking through bonds, **HSQC** attaches each proton directly to its own carbon, **HMBC** jumps $2$–$3$ bonds over silent quaternary carbons, and **NOESY** reveals which atoms sit physically close in 3D space.',
+      'When 1D peaks overlap, two frequency axes separate signals onto a grid. **COSY** links protons through bonds, **HSQC** pairs each proton with its attached carbon, **HMBC** spans $2$–$3$ bonds across quaternary carbons, and **NOESY** probes through-space proximity.',
     deepWalkthrough: [
       {
         heading: 'A clean IChO workflow across the four 2D maps',
-        body: 'Start with **HSQC** to pair every $\\mathrm{CH}, \\mathrm{CH}_2, \\mathrm{CH}_3$ proton with its carbon (and flag diastereotopic $\\mathrm{CH}_2$ protons showing *two* spots on the same carbon line). Trace unbroken spin chains with **COSY**. Stitch chains across carbonyls or quaternary carbons using **HMBC**. Finally lock 3D stereochemistry with **NOESY/ROESY**.',
+        body: 'Start with **HSQC** to pair every $\\mathrm{CH}, \\mathrm{CH}_2, \\mathrm{CH}_3$ proton with its carbon (and flag diastereotopic $\\mathrm{CH}_2$ protons showing *two* spots on the same carbon line). Trace unbroken spin chains with **COSY**. Stitch chains across carbonyls or quaternary carbons using **HMBC**. Then constrain 3D stereochemistry with **NOESY/ROESY**.',
       },
       {
-        heading: 'Why $r^{-6}$ makes NOE an unforgiving ruler',
-        body: 'Because intensity falls as the sixth power of distance, moving two protons from $2.0\\,\\text{\\AA}$ to $4.0\\,\\text{\\AA}$ slashes the NOE signal by a factor of $2^6 = 64$. Thus even a weak true NOE is strong geometric evidence of close proximity ($< 4.5\\,\\text{\\AA}$).',
+        heading: 'Why $r^{-6}$ makes NOE steep with distance',
+        body: 'Because the initial rate falls as the sixth power of distance, moving two protons from $2.0\\,\\text{\\AA}$ to $4.0\\,\\text{\\AA}$ cuts it by $2^6 = 64$. Even a weak true NOE indicates close proximity ($< 4.5\\,\\text{\\AA}$).',
       },
       {
         heading: 'Avoiding the missing-cross-peak trap',
-        body: 'A missing COSY or HMBC cross-peak never proves two atoms are unconnected—it may simply sit on the Karplus node ($\\phi \\approx 90^\\circ$) where $J \\approx 0$. Always confirm connectivity with orthogonal peaks.',
+        body: 'A missing COSY or HMBC cross-peak does not prove two atoms are unconnected; it may sit near the Karplus node ($\\phi \\approx 90^\\circ$) where $J \\approx 0$. Confirm connectivity with orthogonal peaks.',
       },
     ],
     takeaway: 'Use HSQC to pair C–H atoms, COSY/HMBC to trace through-bond graphs, and NOE ($r^{-6}$) to lock real 3D geometry.',
@@ -199,7 +199,7 @@ export const BRIDGE_GUIDES: Record<string, ConceptGuide> = {
       { symbol: 'I_0', meaning: 'Background intensity entering the far side of the slab.' },
     ],
     plainSummary:
-      'As light passes through gas, two things happen simultaneously: the gas *absorbs* background light ($-I_\\nu$) and *adds* its own glow ($+S_\\nu$). The formal solution is simply a weighted blend between the background $I_0$ and the slab’s own source function $S_\\nu$—with $e^{-\\tau_\\nu}$ controlling the fade.',
+      'As light passes through gas, the medium absorbs background intensity ($-I_\\nu$) and adds emission ($+S_\\nu$). The formal solution blends the background $I_0$ and source function $S_\\nu$, weighted by $e^{-\\tau_\\nu}$.',
     deepWalkthrough: [
       {
         heading: 'Unifying Kirchhoff’s three laws in one line',
@@ -207,11 +207,11 @@ export const BRIDGE_GUIDES: Record<string, ConceptGuide> = {
       },
       {
         heading: 'How to read line saturation with thermal emission',
-        body: 'Unlike naive pure absorption ($I_0 e^{-\\tau} \\to 0$), a real stellar atmosphere has finite $S_\\nu = B_\\nu(T_{\\mathrm{outer}}) > 0$. So even at infinite line-center optical depth $\\tau_0 \\to \\infty$, the core never drops below the outer photosphere’s blackbody brightness.',
+        body: 'Unlike pure absorption ($I_0 e^{-\\tau} \\to 0$), a real stellar atmosphere has finite $S_\\nu = B_\\nu(T_{\\mathrm{outer}}) > 0$. Even at very large line-center optical depth $\\tau_0 \\to \\infty$, the core does not drop below the outer photosphere’s blackbody brightness.',
       },
       {
         heading: 'Chemistry connection',
-        body: 'Setting $S_\\nu = 0$ (room-temperature cuvette glowing negligibly in visible/UV) collapses radiative transfer straight back to Beer–Lambert: $I_\\nu = I_0 e^{-\\tau_\\nu}$.',
+        body: 'Setting $S_\\nu = 0$ (a room-temperature cuvette emitting negligibly in visible/UV) reduces radiative transfer to Beer–Lambert: $I_\\nu = I_0 e^{-\\tau_\\nu}$.',
       },
     ],
     takeaway: 'Every spectrum is a competition between background $I_0$ and slab glow $S_\\nu$, smoothly interpolated by the optical depth $\\tau_\\nu$.',
@@ -228,7 +228,7 @@ export const BRIDGE_GUIDES: Record<string, ConceptGuide> = {
       { symbol: 'B', meaning: 'Magnetic field strength in the line-forming region ($\\mathrm{T}$ or $\\mathrm{G}$).' },
     ],
     plainSummary:
-      'Even when a companion planet or neutron star is completely invisible, its gravity tugs the host star back and forth—creating a rhythmic blue- and red-shift wobble in every spectral line. Meanwhile, strong magnetic fields split single lines into polarization-coded triplets whose spacing measures $B$ directly across space.',
+      'Even an unseen companion planet or star pulls its host along an orbit, producing periodic Doppler shifts in every spectral line. Strong magnetic fields split single lines into polarized triplets whose spacing measures $B$.',
     deepWalkthrough: [
       {
         heading: 'Reading mass ratios from double-lined (SB2) vs. single-lined (SB1) systems',

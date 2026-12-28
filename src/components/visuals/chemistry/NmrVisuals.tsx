@@ -88,17 +88,17 @@ export function KarplusVisualizer() {
               <p className="font-medium text-slate-900">Newman view</p>
               <p>
                 {Math.abs(phi - 180) <= 25
-                  ? 'Antiperiplanar — maximum orbital overlap.'
+                  ? 'Antiperiplanar: maximum orbital overlap.'
                   : Math.abs(phi - 90) <= 22 || Math.abs(phi - 270) <= 22
-                    ? 'Orthogonal (~90°) — coupling minimum.'
+                    ? 'Orthogonal (~90°): coupling minimum.'
                     : Math.abs(phi) <= 25 || Math.abs(phi - 360) <= 25
-                      ? 'Synperiplanar (eclipsed) — strong overlap.'
-                      : 'Gauche / skewed — intermediate coupling.'}
+                      ? 'Synperiplanar (eclipsed): strong overlap.'
+                      : 'Gauche / skewed: intermediate coupling.'}
               </p>
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-lg p-3">
+          <div className="pt-3 border-t border-slate-200">
             <div className="flex items-center justify-between text-xs mb-2">
               <span className="text-slate-500">Observed doublet</span>
               <span className="font-mono font-semibold text-[#0D7A72] tabular-nums">
@@ -269,8 +269,8 @@ export function StrongCouplingVisualizer() {
                 key={mhz}
                 type="button"
                 onClick={() => setB0Mhz(mhz)}
-                className={`flex-1 py-2 text-xs font-medium rounded-md transition-colors cursor-pointer font-mono tabular-nums ${
-                  b0Mhz === mhz ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                className={`flex-1 py-2 text-xs font-medium rounded-sm transition-colors cursor-pointer font-mono tabular-nums ${
+                  b0Mhz === mhz ? 'bg-slate-900 text-white' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 {mhz} MHz

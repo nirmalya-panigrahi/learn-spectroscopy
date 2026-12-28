@@ -40,7 +40,7 @@ export const CHEMISTRY_GUIDES: Record<string, ConceptGuide> = {
       { symbol: '\\delta_i = \\delta_j', meaning: 'Identical chemical shift in achiral media on the NMR timescale.' },
     ],
     plainSummary:
-      'A symmetry orbit is simply the family of atoms that swap places whenever you apply a symmetry operation that leaves the molecule indistinguishable. Fewer orbits mean fewer unique signals in $^{13}\\mathrm{C}$ and $^1\\mathrm{H}$ NMR—even if the molecule contains many atoms.',
+      'A symmetry orbit is the set of atoms swapped by symmetry operations that leave the molecule unchanged. Fewer orbits mean fewer unique signals in $^{13}\\mathrm{C}$ and $^1\\mathrm{H}$ NMR, even in large molecules.',
     deepWalkthrough: [
       {
         heading: 'How to distinguish homotopic, enantiotopic, and diastereotopic pairs',
@@ -55,7 +55,7 @@ export const CHEMISTRY_GUIDES: Record<string, ConceptGuide> = {
         body: 'Two nuclei can share the exact same chemical shift ($\\delta_A = \\delta_{A\'}$) yet couple with different $J$ values to a third spin $B$ (for instance, *ortho* vs. *para* distances across a ring). Such $\\mathrm{AA\'BB\'}$ systems yield complex symmetric multiplets rather than simple doublets.',
       },
     ],
-    takeaway: 'Count symmetry orbits using the molecule’s real 3D point group—not its flat 2D drawing—to predict the true number of NMR lines.',
+    takeaway: 'Count symmetry orbits using the molecule’s 3D point group, not its flat 2D drawing, to predict the number of NMR lines.',
   },
 
   karplus_dihedral_coupling: {
@@ -108,7 +108,7 @@ export const CHEMISTRY_GUIDES: Record<string, ConceptGuide> = {
       },
       {
         heading: 'Deceptively simple spectra at $\\Delta\\nu \\to 0$',
-        body: 'When $\\Delta\\nu$ approaches zero, the outer lines vanish completely and the inner lines merge into a single sharp line ($\\mathrm{A}_2$ limit). Total integrated area stays conserved—nothing disappeared; the coupling simply became hidden.',
+        body: 'When $\\Delta\\nu$ approaches zero, the outer lines vanish and the inner lines merge into one sharp line ($\\mathrm{A}_2$ limit). Total integrated area is conserved; the coupling becomes hidden.',
       },
     ],
     takeaway: 'Check $\\Delta\\nu / J$ in Hz before counting $n+1$ peaks; roofing always points toward the coupled partner.',
@@ -129,11 +129,11 @@ export const CHEMISTRY_GUIDES: Record<string, ConceptGuide> = {
     deepWalkthrough: [
       {
         heading: 'Three exchange regimes to recognize instantly',
-        body: 'Slow exchange gives distinct peaks at $\\delta_A$ and $\\delta_B$ with areas $p_A$ and $p_B$. Intermediate exchange near $k_c \\approx \\pi\\Delta\\nu/\\sqrt{2}$ smears them into a wide hump—sometimes so broad it disappears into baseline noise. Fast exchange narrows the single signal to $\\delta_{\\mathrm{obs}} = p_A\\delta_A + p_B\\delta_B$.',
+        body: 'Slow exchange gives distinct peaks at $\\delta_A$ and $\\delta_B$ with areas $p_A$ and $p_B$. Intermediate exchange near $k_c \\approx \\pi\\Delta\\nu/\\sqrt{2}$ smears them into a wide hump (sometimes into baseline noise). Fast exchange narrows the single signal to $\\delta_{\\mathrm{obs}} = p_A\\delta_A + p_B\\delta_B$.',
       },
       {
         heading: 'Why higher-field spectrometers raise $T_c$',
-        body: 'Because $\\Delta\\nu$ in $\\mathrm{Hz}$ increases linearly with $B_0$, a molecule with the exact same barrier $\\Delta G^\\ddagger$ must rotate faster (higher $k_c$) to coalesce on a $700\\,\\mathrm{MHz}$ magnet than on a $300\\,\\mathrm{MHz}$ magnet—so $T_c$ shifts upward.',
+        body: 'Because $\\Delta\\nu$ in $\\mathrm{Hz}$ increases linearly with $B_0$, a molecule with the same barrier $\\Delta G^\\ddagger$ must rotate faster (higher $k_c$) to coalesce on a $700\\,\\mathrm{MHz}$ magnet than on a $300\\,\\mathrm{MHz}$ magnet, raising $T_c$.',
       },
       {
         heading: 'Unequal populations ($p_A \\neq p_B$)',
@@ -153,7 +153,7 @@ export const CHEMISTRY_GUIDES: Record<string, ConceptGuide> = {
       { symbol: '\\boldsymbol{\\alpha}', meaning: 'Molecular polarizability tensor (ease of distorting the electron cloud).' },
     ],
     plainSummary:
-      'Infrared light can only pump energy into a vibration that rocks the molecule’s charge separation back and forth. If a molecule stretches perfectly symmetrically around a center of inversion, the opposite bond dipoles cancel at every instant—making that bond completely silent in IR.',
+      'Infrared light excites a vibration only when the molecule’s dipole moment changes during motion. When a symmetric stretch occurs around a center of inversion, opposite bond dipoles cancel at every instant, making the mode IR-silent.',
     deepWalkthrough: [
       {
         heading: 'Counting normal modes ($3N - 6$ vs. $3N - 5$)',
@@ -165,10 +165,10 @@ export const CHEMISTRY_GUIDES: Record<string, ConceptGuide> = {
       },
       {
         heading: 'The Rule of Mutual Exclusion',
-        body: 'When a molecule has an inversion center $i$, every normal mode is either *gerade* ($g$, symmetric under inversion) or *ungerade* ($u$, antisymmetric). Because $\\boldsymbol{\\mu}$ is a vector ($u$) and $\\boldsymbol{\\alpha}$ is quadratic ($g$), only $g$ modes can be Raman-active and only $u$ modes can be IR-active—so no mode can be active in both (and some modes are silent in both).',
+        body: 'When a molecule has an inversion center $i$, every normal mode is either *gerade* ($g$, symmetric under inversion) or *ungerade* ($u$, antisymmetric). Because $\\boldsymbol{\\mu}$ is a vector ($u$) and $\\boldsymbol{\\alpha}$ is quadratic ($g$), only $g$ modes can be Raman-active and only $u$ modes can be IR-active, so no mode is active in both (and some modes are silent in both).',
       },
     ],
-    takeaway: 'A missing $\\mathrm{C{=}C}$ or $\\mathrm{C{\\equiv}C}$ IR band never proves the bond is absent—check inversion symmetry first.',
+    takeaway: 'A missing $\\mathrm{C{=}C}$ or $\\mathrm{C{\\equiv}C}$ IR band does not prove the bond is absent; check inversion symmetry first.',
   },
 
   fermi_resonance_and_isotopic_shifts: {
@@ -181,7 +181,7 @@ export const CHEMISTRY_GUIDES: Record<string, ConceptGuide> = {
       { symbol: '\\mu', meaning: 'Reduced mass $\\mu = \\frac{m_1 m_2}{m_1 + m_2}$ of the oscillating bond.' },
     ],
     plainSummary:
-      'When a strong fundamental vibration happens to sit near the same energy as a weak overtone (same symmetry), anharmonicity mixes them. They push each other apart symmetrically and share brightness, turning one expected peak into a pair of peaks—like the famous aldehyde doublet near $2720$ and $2820\\,\\mathrm{cm}^{-1}$.',
+      'When a strong fundamental vibration lies near a weak overtone of the same symmetry, anharmonicity mixes them. They repel symmetrically and share intensity, splitting one expected peak into a pair, such as the aldehyde doublet near $2720$ and $2820\\,\\mathrm{cm}^{-1}$.',
     deepWalkthrough: [
       {
         heading: 'How to recognize Fermi resonance in a real spectrum',
@@ -216,7 +216,7 @@ export const CHEMISTRY_GUIDES: Record<string, ConceptGuide> = {
       },
       {
         heading: 'Opposite solvatochromic shifts of $n\\to\\pi^*$ and $\\pi\\to\\pi^*$',
-        body: 'In polar hydrogen-bonding solvents, the localized ground-state lone pair ($n$) is stabilized strongly—widening the $n\\to\\pi^*$ gap and causing a **hypsochromic (blue) shift**. Conversely, the more polar $\\pi^*$ excited state is stabilized more than $\\pi$, causing a **bathochromic (red) shift**.',
+        body: 'In polar hydrogen-bonding solvents, the localized ground-state lone pair ($n$) is strongly stabilized, widening the $n\\to\\pi^*$ gap and causing a **hypsochromic (blue) shift**. Conversely, the more polar $\\pi^*$ excited state is stabilized more than $\\pi$, causing a **bathochromic (red) shift**.',
       },
       {
         heading: 'Cross-conjugation vs. linear conjugation',
@@ -240,7 +240,7 @@ export const CHEMISTRY_GUIDES: Record<string, ConceptGuide> = {
     deepWalkthrough: [
       {
         heading: 'Reading the classic $\\mathrm{Cl}$ and $\\mathrm{Br}$ ratios cleanly',
-        body: 'One chlorine gives $(M{+}2)/M \\approx 0.32$ ($M : M{+}2 \\approx 3:1$). One bromine gives $(M{+}2)/M \\approx 0.97$ (nearly $1:1$). For two or more halogens, use the full binomial pattern—for example, two bromines give a $1:2:1$ triplet spanning $M, M{+}2, M{+}4$.',
+        body: 'One chlorine gives $(M{+}2)/M \\approx 0.32$ ($M : M{+}2 \\approx 3:1$). One bromine gives $(M{+}2)/M \\approx 0.97$ (nearly $1:1$). For two or more halogens, use the full binomial pattern; for example, two bromines give a $1:2:1$ triplet spanning $M, M{+}2, M{+}4$.',
       },
       {
         heading: 'Why $M{+}2$ alone does not guarantee a halogen',
@@ -272,13 +272,13 @@ export const CHEMISTRY_GUIDES: Record<string, ConceptGuide> = {
       },
       {
         heading: 'Electron-parity clues in fragmentation ladders',
-        body: 'Simple bond cleavage of an $\\mathrm{OE}^{+\\bullet}$ ion yields an even-electron cation plus a radical. Concerted rearrangements (McLafferty, retro-Diels–Alder, dehydration) expel a neutral even-electron molecule and keep the fragment ion an odd-electron radical cation—so losing a neutral piece without nitrogen does **not** change whether $m/z$ is odd or even.',
+        body: 'Simple bond cleavage of an $\\mathrm{OE}^{+\\bullet}$ ion yields an even-electron cation plus a radical. Concerted rearrangements (McLafferty, retro-Diels–Alder, dehydration) expel a neutral even-electron molecule and keep the fragment ion an odd-electron radical cation, so losing a neutral piece without nitrogen does **not** change whether $m/z$ is odd or even.',
       },
       {
         heading: 'Collision energy (CID) trade-offs',
         body: 'At low collision energy, only the lowest-barrier rearrangement pathways open. Raising CID energy drives consecutive secondary losses and direct charge-mediated cleavages that deplete the precursor ion and populate lower-$m/z$ fragments.',
       },
     ],
-    takeaway: 'Use both mass differences and radical-cation parity to trace *why* a bond broke—never memorize isolated fragment numbers.',
+    takeaway: 'Use both mass differences and radical-cation parity to trace *why* a bond broke instead of memorizing isolated fragment numbers.',
   },
 };

@@ -17,11 +17,11 @@ const BANDS = [
 
 export function GuidePage({ library, onBack, onSelectDiscipline }: GuidePageProps) {
   return (
-    <main className="max-w-4xl mx-auto px-5 sm:px-8 py-10">
+    <main className="max-w-4xl mx-auto px-5 sm:px-8 py-6 sm:py-8">
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 mb-6 cursor-pointer"
+        className="inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 mb-5 cursor-pointer"
       >
         <ArrowLeft className="w-4 h-4" />
         Back to overview
@@ -30,23 +30,23 @@ export function GuidePage({ library, onBack, onSelectDiscipline }: GuidePageProp
       <h1 className="font-display text-3xl sm:text-4xl font-semibold text-slate-900 text-balance">
         How to Read the Equations &amp; Diagrams
       </h1>
-      <p className="mt-4 text-base text-slate-600 leading-relaxed max-w-[68ch]">
-        Every concept page in Prism Atlas focuses on one central idea from the attached IChO Chemistry and IAO Astronomy datasets. Start with the main equation, move the interactive sliders to watch how limiting cases behave, then read the plain-language breakdown below.
+      <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-[64ch]">
+        Each page covers one IChO or IAO concept: read the equation, adjust the diagram to test limiting cases, then review the walkthrough and problems.
       </p>
 
-      <div className="mt-8 py-6 px-6 bg-white rounded-xl border border-slate-200 text-center">
+      <div className="mt-6 py-5 border-y border-slate-200 text-center">
         <MathBlock latex="E = h\nu = \frac{hc}{\lambda} = hc\tilde{\nu}" />
         <p className="mt-2 text-xs text-slate-500">
-          Energy (<MathInline latex="E" />), frequency (<MathInline latex="\nu" />), wavelength (<MathInline latex="\lambda" />), and wavenumber (<MathInline latex="\tilde{\nu} = 1/\lambda" />) are four views of the same photon.
+          Energy (<MathInline latex="E" />), frequency (<MathInline latex="\nu" />), wavelength (<MathInline latex="\lambda" />), and wavenumber (<MathInline latex="\tilde{\nu} = 1/\lambda" />).
         </p>
       </div>
 
       {/* Electromagnetic spectrum bridge table */}
-      <section className="mt-10">
-        <h2 className="font-display text-2xl font-semibold text-slate-900 mb-4">
+      <section className="mt-8">
+        <h2 className="font-display text-xl sm:text-2xl font-semibold text-slate-900 mb-3">
           One Spectrum Across Both Disciplines
         </h2>
-        <div className="bg-white rounded-xl border border-slate-200 overflow-x-auto">
+        <div className="border-y border-slate-200 overflow-x-auto">
           <table className="w-full text-sm text-left">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
@@ -77,13 +77,10 @@ export function GuidePage({ library, onBack, onSelectDiscipline }: GuidePageProp
       </section>
 
       {/* Astronomy validation fixtures directly from the JSON */}
-      <section className="mt-10">
-        <h2 className="font-display text-2xl font-semibold text-slate-900 mb-2">
-          Cross-Check Benchmarks from the Datasets
+      <section className="mt-8">
+        <h2 className="font-display text-xl sm:text-2xl font-semibold text-slate-900 mb-4">
+          Dataset Cross-Checks
         </h2>
-        <p className="text-sm text-slate-600 mb-4">
-          Key consistency checks included in the loaded IAO and IChO schemas:
-        </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="pt-4 border-t border-[#B8DFDC]">
             <h3 className="text-sm font-semibold text-[#0D7A72] mb-2">

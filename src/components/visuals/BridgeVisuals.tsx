@@ -204,8 +204,8 @@ export function TwoDNmrVisualizer() {
                 key={m}
                 type="button"
                 onClick={() => setMode(m)}
-                className={`flex-1 py-2 text-xs font-mono font-medium rounded-md cursor-pointer ${
-                  mode === m ? 'bg-white text-[#0D7A72] shadow-xs' : 'text-slate-600'
+                className={`flex-1 py-2 text-xs font-mono font-medium rounded-sm cursor-pointer ${
+                  mode === m ? 'bg-slate-900 text-white' : 'text-slate-600'
                 }`}
               >
                 {m}
@@ -215,7 +215,7 @@ export function TwoDNmrVisualizer() {
           <p className="mt-2 text-xs text-slate-600 leading-relaxed">
             {mode === 'COSY' && 'Symmetric cross-peaks link protons coupled through 2–3 bonds.'}
             {mode === 'HSQC' && 'One spot per C–H bond directly pairs ¹H shifts to attached ¹³C carbons.'}
-            {mode === 'HMBC' && 'Cross-peaks jump 2–3 bonds—essential for linking quaternary C=O carbons.'}
+            {mode === 'HMBC' && 'Cross-peaks jump 2–3 bonds, linking quaternary C=O carbons.'}
           </p>
         </div>
 

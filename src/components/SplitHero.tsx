@@ -1,4 +1,4 @@
-import { ArrowRight, LayoutGrid } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { MathBlock, MathInline, MathText } from '@/src/components/MathText';
 import type { Discipline, SpectraLibrary, UnifiedConcept } from '@/src/types/spectra';
@@ -180,7 +180,7 @@ const MODE_COPY: Record<
     label: 'Absorption',
     equation: 'E_{\\mathrm{photon}} = E_2 - E_1 > 0 \\qquad I = I_0 e^{-\\tau}',
     summary:
-      'An incoming photon carrying exactly the energy gap excites an electron, bond, or nucleus from a lower state to a higher state—carving a dark trough out of a bright background spectrum.',
+      'A photon matching the energy gap excites an electron, bond, or nucleus to a higher state, leaving a dark trough in a bright background spectrum.',
     chemExample: 'UV-Vis dyes, IR bond stretches, NMR resonance flips',
     astroExample: 'Stellar Fraunhofer lines, interstellar H I & dust edges',
   },
@@ -188,7 +188,7 @@ const MODE_COPY: Record<
     label: 'Emission',
     equation: 'E_{\\mathrm{photon}} = E_2 - E_1 \\qquad I_{\\mathrm{thin}} \\approx \\tau\\,S_\\nu',
     summary:
-      'An excited system relaxes downward to a lower energy level and releases a photon at the exact gap energy—producing sharp bright spikes against a dark background.',
+      'An excited system drops to a lower level and emits a photon at the gap energy, producing bright lines against a dark background.',
     chemExample: 'Flame emission lines, fluorescence, atomic emission ICP',
     astroExample: 'H II nebular Hα & [O III] lines, 21 cm hydrogen radio line',
   },
@@ -196,7 +196,7 @@ const MODE_COPY: Record<
     label: 'Scattering / Raman',
     equation: 'E_{\\mathrm{out}} = E_{\\mathrm{in}} \\mp \\Delta E_{\\mathrm{vib}}',
     summary:
-      'A photon excites the molecule briefly to a virtual level and immediately scatters. Elastic (Rayleigh) scattering keeps the same color; inelastic (Raman) scattering trades one quantum of vibration.',
+      'A photon excites the molecule briefly to a virtual state and scatters. Elastic (Rayleigh) scattering preserves wavelength; inelastic (Raman) scattering exchanges one vibrational quantum.',
     chemExample: 'Raman spectra of symmetric IR-silent bonds (e.g. C≡C, N₂)',
     astroExample: 'Rayleigh blue sky scattering & dusty nebula polarization',
   },
@@ -209,27 +209,22 @@ function BasicsInteractiveDiagram() {
   return (
     <section
       aria-label="Spectroscopy basics"
-      className="mb-8 rounded-xl border border-slate-200 bg-white p-5 sm:p-7"
+      className="py-6 border-t border-slate-200"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-3 mb-4">
-        <div>
-          <h2 className="font-display text-xl sm:text-2xl font-semibold text-slate-900">
-            Basics: Three Ways Light Talks to Matter
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            Quantum states only absorb or emit discrete packets of energy. Pick an interaction below to see the energy jump and the spectrum your instrument records.
-          </p>
-        </div>
+        <h2 className="font-display text-xl sm:text-2xl font-semibold text-slate-900">
+          Basics: Three Ways Light Talks to Matter
+        </h2>
 
-        <div className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
+        <div className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-md">
           {(['absorption', 'emission', 'raman'] as const).map((m) => (
             <button
               key={m}
               type="button"
               onClick={() => setMode(m)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-3 py-1.5 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 mode === m
-                  ? 'bg-white text-slate-900 shadow-xs'
+                  ? 'bg-slate-900 text-white'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -450,8 +445,8 @@ function BasicsInteractiveDiagram() {
         </div>
 
         {/* Equation & discipline comparison */}
-        <div className="lg:col-span-5 space-y-4">
-          <div className="rounded-lg bg-slate-50 border border-slate-200 px-4 py-3 text-center overflow-x-auto">
+        <div className="lg:col-span-5 space-y-3">
+          <div className="border-l-2 border-slate-300 bg-slate-50 px-4 py-2.5 overflow-x-auto">
             <MathBlock latex={info.equation} />
           </div>
           <p className="text-sm text-slate-700 leading-relaxed">{info.summary}</p>
@@ -514,27 +509,27 @@ export function SplitHero({
   }, [logNm]);
 
   return (
-    <main className="flex-1 px-5 sm:px-8 lg:px-12 py-10 sm:py-12 max-w-5xl w-full">
-      {/* Hero heading squarely about spectroscopy */}
-      <header className="max-w-3xl mb-8">
-        <h1 className="font-display text-[clamp(2.25rem,4.4vw,3.5rem)] leading-[1.08] font-semibold tracking-tight text-slate-900 text-balance">
+    <main className="flex-1 px-5 sm:px-8 lg:px-10 py-6 sm:py-8 max-w-5xl w-full">
+      {/* Hero heading */}
+      <header className="max-w-3xl mb-6">
+        <h1 className="font-display text-[clamp(2rem,3.8vw,3rem)] leading-[1.1] font-semibold tracking-tight text-slate-900 text-balance">
           Spectroscopy: reading matter through light
         </h1>
-        <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-[65ch]">
-          Every atom, molecule, and star absorbs, emits, or scatters light at exact energies fixed by quantum mechanics. Learn the core physics from first principles, explore interactive diagrams, and test yourself with worked IChO and IAO problems.
+        <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-[62ch]">
+          Atoms, molecules, and stars absorb, emit, and scatter light at discrete quantum energies. Work through the derivations, diagrams, and IChO/IAO problems below.
         </p>
       </header>
 
-      {/* Core equation card */}
+      {/* Core equation strip */}
       <section
         aria-label="Fundamental spectroscopy relation"
-        className="mb-8 rounded-xl border border-slate-200 bg-white p-5 sm:p-6"
+        className="py-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
       >
-        <div className="text-center py-1">
+        <div className="overflow-x-auto">
           <MathBlock latex="E = h\nu = \frac{hc}{\lambda} = hc\tilde{\nu}" />
         </div>
-        <p className="mt-2 text-xs sm:text-sm text-slate-600 text-center">
-          Shorter wavelength (<MathInline latex="\lambda" />) means higher frequency (<MathInline latex="\nu" />), higher wavenumber (<MathInline latex="\tilde{\nu}" />), and higher photon energy (<MathInline latex="E" />).
+        <p className="text-xs sm:text-sm text-slate-600 max-w-md">
+          Shorter <MathInline latex="\lambda" /> means higher <MathInline latex="\nu" />, <MathInline latex="\tilde{\nu}" />, and photon energy <MathInline latex="E" />.
         </p>
       </section>
 
@@ -544,7 +539,7 @@ export function SplitHero({
       {/* Interactive Electromagnetic Spectrum Explorer */}
       <section
         aria-label="Interactive electromagnetic spectrum"
-        className="mb-10 rounded-xl border border-slate-200 bg-white p-5 sm:p-7"
+        className="py-6 border-t border-slate-200"
       >
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
           <h2 className="font-display text-xl font-semibold text-slate-900">
@@ -680,19 +675,19 @@ export function SplitHero({
       </section>
 
       {/* Recommended 4-Stage Learning Progression */}
-      <section aria-label="Recommended learning progression" className="mb-10">
-        <div className="mb-5">
+      <section aria-label="Recommended learning progression" className="py-6 border-t border-slate-200">
+        <div className="mb-4">
           <h2 className="font-display text-2xl font-semibold text-slate-900">
             Recommended Learning Progression
           </h2>
-          <p className="mt-1.5 text-sm text-slate-600 max-w-[68ch]">
-            Topics are sequenced from counting laws and energy units to radiative transfer, dynamics, and multi-dimensional problem solving. Four bridge pages connect gaps between core Olympiad topics.
+          <p className="mt-1 text-sm text-slate-600 max-w-[64ch]">
+            Sequenced from counting laws and flux units to radiative transfer, dynamics, and 2D maps.
           </p>
         </div>
 
-        <div className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
+        <div className="divide-y divide-slate-200 border-t border-slate-200">
           {PROGRESSION_STAGES.map((st) => (
-            <div key={st.stage} className="p-5 sm:p-6">
+            <div key={st.stage} className="py-5">
               <div className="mb-4">
                 <p className="text-xs font-mono font-semibold text-slate-400 tabular-nums">
                   Stage {st.stage}
@@ -774,60 +769,59 @@ export function SplitHero({
       {/* Periodic Table of Spectroscopy Callout */}
       <section
         aria-label="Periodic table of spectroscopy"
-        className="mb-10 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        className="py-6 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
       >
         <div className="max-w-xl">
           <h2 className="font-display text-xl sm:text-2xl font-semibold text-slate-900">
             Periodic Table of Spectroscopy
           </h2>
-          <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
-            Compare first ionization energy (<MathInline latex="\chi_1" />), primary spectral bands, diagnostic optical/UV line barcodes, active NMR isotopes, and astronomical roles for every element from Hydrogen to Oganesson.
+          <p className="mt-1 text-sm text-slate-600 leading-relaxed">
+            First ionization energy (<MathInline latex="\chi_1" />), spectral bands, line barcodes, NMR isotopes, and astronomical roles for elements 1 to 118.
           </p>
         </div>
         <button
           type="button"
           onClick={onOpenElements}
-          className="self-start sm:self-center inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-slate-900 rounded-lg hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="self-start sm:self-center px-4 py-2 text-sm font-medium text-white bg-slate-900 rounded-md hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
-          <LayoutGrid className="w-4 h-4" />
           Open Periodic Table
         </button>
       </section>
 
       {/* Two Spectroscopy Tracks: Chemistry vs Astronomy */}
-      <section aria-label="Choose a spectroscopy track" className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="bg-white rounded-xl border border-slate-200 p-6 flex flex-col justify-between">
+      <section aria-label="Choose a spectroscopy track" className="pt-6 border-t border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="pt-4 border-t-2 border-[#0D7A72] flex flex-col justify-between">
           <div>
-            <h3 className="font-display text-2xl font-semibold text-slate-900">
+            <h3 className="font-display text-xl font-semibold text-slate-900">
               Molecular Spectroscopy
             </h3>
-            <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-              Determine formula unsaturation (<MathInline latex="\mathrm{IHD}" />), 3D symmetry orbits, NMR coupling (<MathInline latex="^3J" />), Beer–Lambert optical depth, 2D NOE maps, IR selection rules, UV-Vis conjugation, and MS isotope envelopes.
+            <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
+              IHD, 3D symmetry, NMR coupling (<MathInline latex="^3J" />), Beer–Lambert optical depth, 2D NOE maps, IR selection rules, UV-Vis conjugation, and MS isotope envelopes.
             </p>
           </div>
           <button
             type="button"
             onClick={() => onEnterDiscipline('chemistry')}
-            className="mt-6 self-start inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#0D7A72] rounded-lg hover:bg-[#0A635C] transition-colors cursor-pointer"
+            className="mt-4 self-start inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#0D7A72] rounded-md hover:bg-[#0A635C] transition-colors cursor-pointer"
           >
             Explore Chemistry
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="bg-white rounded-xl border border-slate-200 p-6 flex flex-col justify-between">
+        <div className="pt-4 border-t-2 border-[#2B4696] flex flex-col justify-between">
           <div>
-            <h3 className="font-display text-2xl font-semibold text-slate-900">
+            <h3 className="font-display text-xl font-semibold text-slate-900">
               Astrophysical Spectroscopy
             </h3>
-            <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-              Analyze multi-band flux densities (<MathInline latex="F_\nu, F_\lambda" />), Boltzmann–Saha balance, radiative transfer, Curve of Growth saturation, binary RV &amp; Zeeman splitting, redshift (<MathInline latex="1+z" />), and dust extinction (<MathInline latex="R_V" />).
+            <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
+              Flux densities (<MathInline latex="F_\nu, F_\lambda" />), Boltzmann–Saha balance, radiative transfer, Curve of Growth, binary RV and Zeeman splitting, redshift (<MathInline latex="1+z" />), and dust extinction (<MathInline latex="R_V" />).
             </p>
           </div>
           <button
             type="button"
             onClick={() => onEnterDiscipline('astronomy')}
-            className="mt-6 self-start inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#2B4696] rounded-lg hover:bg-[#223879] transition-colors cursor-pointer"
+            className="mt-4 self-start inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#2B4696] rounded-md hover:bg-[#223879] transition-colors cursor-pointer"
           >
             Explore Astronomy
             <ArrowRight className="w-4 h-4" />

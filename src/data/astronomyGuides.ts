@@ -8,10 +8,10 @@ export const ASTRONOMY_GUIDES: Record<string, ConceptGuide> = {
     variables: [
       { symbol: 'F_\\nu', meaning: 'Specific flux density per unit frequency (e.g., $\\mathrm{Jy} = 10^{-26}\\,\\mathrm{W\\,m^{-2}\\,Hz^{-1}}$).' },
       { symbol: 'F_\\lambda', meaning: 'Specific flux density per unit wavelength (e.g., $\\mathrm{erg\\,s^{-1}\\,cm^{-2}\\,\\text{\\AA}^{-1}}$).' },
-      { symbol: '\\lambda_{\\max}, \\nu_{\\max}', meaning: 'Peak positions in $B_\\lambda$ ($2.898\\,\\mathrm{mm\\,K}/T$) vs. $B_\\nu$ ($5.099\\,\\mathrm{mm\\,K}/T$)—they do NOT coincide!' },
+      { symbol: '\\lambda_{\\max}, \\nu_{\\max}', meaning: 'Peak positions in $B_\\lambda$ ($2.898\\,\\mathrm{mm\\,K}/T$) vs. $B_\\nu$ ($5.099\\,\\mathrm{mm\\,K}/T$); they do not coincide.' },
     ],
     plainSummary:
-      'Total energy arriving in an infinitesimal slice of light must be identical whether you measure slice width in nanometers ($d\\lambda$) or hertz ($d\\nu$). Because $|d\\nu/d\\lambda| = c/\\lambda^2$ stretches rapidly toward the red, plotting $F_\\lambda$ vs. $F_\\nu$ vs. $\\nu F_\\nu$ literally moves the peak of the *exact same star* across the spectrum.',
+      'Total energy arriving in a narrow slice of light is identical whether you measure slice width in nanometers ($d\\lambda$) or hertz ($d\\nu$). Because $|d\\nu/d\\lambda| = c/\\lambda^2$ changes rapidly with wavelength, plotting $F_\\lambda$, $F_\\nu$, and $\\nu F_\\nu$ shifts the peak of the same spectrum.',
     deepWalkthrough: [
       {
         heading: 'Why $B_\\lambda(T)$ and $B_\\nu(T)$ peak at different wavelengths',
@@ -19,7 +19,7 @@ export const ASTRONOMY_GUIDES: Record<string, ConceptGuide> = {
       },
       {
         heading: 'Converting power-law spectral indices cleanly',
-        body: 'Radio and X-ray astronomers frequently write $F_\\nu \\propto \\nu^\\alpha$. Substituting $\\nu = c/\\lambda$ into the Jacobian yields $F_\\lambda \\propto \\lambda^{-\\alpha} \\cdot \\lambda^{-2} = \\lambda^{-2-\\alpha}$. Notice the factor of $-2$! In the Rayleigh–Jeans tail, $B_\\nu \\propto \\nu^{+2}$ corresponds to $B_\\lambda \\propto \\lambda^{-4}$.',
+        body: 'Radio and X-ray astronomers frequently write $F_\\nu \\propto \\nu^\\alpha$. Substituting $\\nu = c/\\lambda$ into the Jacobian yields $F_\\lambda \\propto \\lambda^{-\\alpha} \\cdot \\lambda^{-2} = \\lambda^{-2-\\alpha}$. In the Rayleigh–Jeans tail, $B_\\nu \\propto \\nu^{+2}$ corresponds to $B_\\lambda \\propto \\lambda^{-4}$.',
       },
       {
         heading: 'Why $\\nu F_\\nu$ is preferred for multi-band SEDs',
@@ -40,7 +40,7 @@ export const ASTRONOMY_GUIDES: Record<string, ConceptGuide> = {
       { symbol: 'T_e', meaning: 'Plasma electron temperature setting the bremsstrahlung exponential cutoff $e^{-h\\nu/kT_e}$.' },
     ],
     plainSummary:
-      'Real astrophysical objects—active galaxies, binary stars, supernova remnants—rarely shine by a single mechanism. Radio waves may come from spiraling relativistic electrons, optical light from warm stars, and X-rays from multimillion-kelvin plasma. Reading only one band hides the rest of the engine.',
+      'Astrophysical sources such as active galaxies, binary stars, and supernova remnants rarely emit by a single mechanism. Radio waves may come from relativistic electrons, optical light from stars, and X-rays from hot plasma.',
     deepWalkthrough: [
       {
         heading: 'Identifying each emission signature by its slope',
@@ -55,7 +55,7 @@ export const ASTRONOMY_GUIDES: Record<string, ConceptGuide> = {
         body: 'Fitting just two adjacent filters cannot separate a cool large blackbody from a hot small reddened one, nor distinguish a synchrotron power law from a curved disk tail. Wide wavelength leverage breaks those degeneracies.',
       },
     ],
-    takeaway: 'Match the shape *and* slope across radio, optical, and X-ray windows together—never extrapolate a single power law across hidden bands.',
+    takeaway: 'Match the shape and slope across radio, optical, and X-ray bands together rather than extrapolating a single power law.',
   },
 
   boltzmann_excitation_lock: {
@@ -68,7 +68,7 @@ export const ASTRONOMY_GUIDES: Record<string, ConceptGuide> = {
       { symbol: 'U(T)', meaning: 'Partition function $U(T) = \\sum_k g_k e^{-E_k/kT}$ summing over all bound states in that ion.' },
     ],
     plainSummary:
-      'To create an absorption line, atoms must first sit in the *lower* level of that transition. At low temperature, almost every atom sits in the ground state ($n=1$), leaving excited levels like hydrogen’s $n=2$ nearly empty. Heating the gas populates $n=2$ exponentially—until temperature climbs so high that collisions start ripping electrons away completely.',
+      'To form an absorption line, atoms must first occupy the *lower* level of the transition. At low temperature, most atoms sit in the ground state ($n=1$), leaving excited levels like hydrogen’s $n=2$ sparse. Raising $T$ populates $n=2$ exponentially until ionization strips electrons away.',
     deepWalkthrough: [
       {
         heading: 'Why Balmer lines peak in A-type stars (~10,000 K)',
@@ -76,14 +76,14 @@ export const ASTRONOMY_GUIDES: Record<string, ConceptGuide> = {
       },
       {
         heading: 'Reading excitation temperature from a straight-line plot',
-        body: 'Taking logarithms gives $\\ln(N_i / g_i) = -\\frac{1}{kT}E_i + \\ln(N_{\\mathrm{stage}}/U)$. Plotting $\\ln(N_i/g_i)$ vs. $E_i$ produces a straight line whose slope is $-1/(kT)$—a classic Olympiad diagnostic that does not even require knowing $U(T)$!',
+        body: 'Taking logarithms gives $\\ln(N_i / g_i) = -\\frac{1}{kT}E_i + \\ln(N_{\\mathrm{stage}}/U)$. Plotting $\\ln(N_i/g_i)$ vs. $E_i$ produces a straight line whose slope is $-1/(kT)$, without needing to know $U(T)$.',
       },
       {
         heading: 'High-temperature saturation',
-        body: 'When $kT \\gg (E_b - E_a)$, the exponential factor approaches $1$ and $N_b/N_a$ saturates cleanly at $g_b/g_a$. Past that threshold, the line ratio loses its sensitivity as a thermometer.',
+        body: 'When $kT \\gg (E_b - E_a)$, the exponential factor approaches $1$ and $N_b/N_a$ saturates at $g_b/g_a$. Past that threshold, the line ratio loses sensitivity as a thermometer.',
       },
     ],
-    takeaway: 'Never confuse a weak absorption line with low abundance—always check whether the atom is simply sitting in the wrong excitation level or ionization stage.',
+    takeaway: 'A weak absorption line does not imply low abundance; check the excitation level and ionization stage first.',
   },
 
   saha_pressure_ionization: {
@@ -195,10 +195,10 @@ export const ASTRONOMY_GUIDES: Record<string, ConceptGuide> = {
       },
       {
         heading: 'Relativistic beaming and transverse redshift',
-        body: 'Even moving strictly sideways ($\\theta = 90^\\circ$, $\\cos\\theta = 0$), time dilation produces a nonzero transverse redshift $z = \\gamma - 1$. For jets aimed near our line of sight ($\\theta \\to 0^\\circ$), $\\delta$ skyrockets and amplifies observed power-law flux ($F_\\nu \\propto \\nu^\\alpha$) as $\\delta^{3 - \\alpha}$ for a moving discrete blob and $\\delta^{2 - \\alpha}$ for a steady continuous jet.',
+        body: 'Even moving strictly sideways ($\\theta = 90^\\circ$, $\\cos\\theta = 0$), time dilation produces a nonzero transverse redshift $z = \\gamma - 1$. For jets aimed near our line of sight ($\\theta \\to 0^\\circ$), $\\delta$ rises sharply and amplifies observed power-law flux ($F_\\nu \\propto \\nu^\\alpha$) as $\\delta^{3 - \\alpha}$ for a moving discrete blob and $\\delta^{2 - \\alpha}$ for a steady continuous jet.',
       },
     ],
-    takeaway: 'Match multi-line combs in $\\log\\lambda$ space (constant shift!) and always combine cosmological and peculiar redshifts multiplicatively.',
+    takeaway: 'Match multi-line combs in $\\log\\lambda$ space (constant shift) and always combine cosmological and peculiar redshifts multiplicatively.',
   },
 
   cosmological_surface_brightness: {
@@ -211,19 +211,19 @@ export const ASTRONOMY_GUIDES: Record<string, ConceptGuide> = {
       { symbol: 'K_{QR}(z)', meaning: 'Photometric correction accounting for the shifting portion of the rest-frame spectrum falling inside a fixed filter.' },
     ],
     plainSummary:
-      'Expanding space dims distant galaxies far faster than inverse-square geometry alone would suggest. Even before worrying about distance, every photon loses energy by $(1+z)$, arrival rate slows by $(1+z)$, and the angular area relation injects two more factors of $(1+z)$—combining into the famous $(1+z)^{-4}$ Tolman law.',
+      'Expanding space dims distant galaxies faster than inverse-square geometry alone. Photon energy drops by $(1+z)$, arrival rate slows by $(1+z)$, and the angular area relation adds two more factors of $(1+z)$, yielding the $(1+z)^{-4}$ Tolman law.',
     deepWalkthrough: [
       {
         heading: 'Where all four powers of $(1+z)$ come from',
-        body: 'One factor comes from redshifted photon energy ($h\\nu_{\\mathrm{obs}} = h\\nu_{\\mathrm{emit}}/(1+z)$). One comes from cosmological time dilation between arriving photons. Two more come from the relation between luminosity distance and angular-diameter distance ($d_L / d_A = (1+z)^2$). Together, extended galaxies fade dramatically at high $z$.',
+        body: 'One factor comes from redshifted photon energy ($h\\nu_{\\mathrm{obs}} = h\\nu_{\\mathrm{emit}}/(1+z)$). One comes from cosmological time dilation between arriving photons. Two more come from the relation between luminosity distance and angular-diameter distance ($d_L / d_A = (1+z)^2$). Together, extended galaxies fade strongly at high $z$.',
       },
       {
         heading: 'How negative $K$-corrections defeat distance dimming',
-        body: 'For dusty submillimeter galaxies, the steep Rayleigh–Jeans dust tail rises sharply toward shorter rest-frame wavelengths. As $z$ increases, a fixed submm filter samples brighter and brighter parts of the rest-frame peak—almost completely canceling inverse-square dimming from $z \\approx 1$ to $z \\approx 8$!',
+        body: 'For dusty submillimeter galaxies, the steep Rayleigh–Jeans dust tail rises toward shorter rest-frame wavelengths. As $z$ increases, a fixed submm filter samples brighter parts of the rest-frame peak, largely offsetting inverse-square dimming from $z \\approx 1$ to $z \\approx 8$.',
       },
       {
         heading: 'Emission lines jumping across filter edges',
-        body: 'When a strong emission line like $[\\mathrm{O\\,III}]$ or $\\mathrm{H}\\alpha$ sweeps across the sharp edge of a fixed bandpass filter, the galaxy’s measured color jumps suddenly—easily masquerading as a continuum break if ignored.',
+        body: 'When a strong emission line like $[\\mathrm{O\\,III}]$ or $\\mathrm{H}\\alpha$ sweeps across the edge of a fixed bandpass filter, the galaxy’s measured color jumps and can resemble a continuum break.',
       },
     ],
     takeaway: 'Track both the geometric $(1+z)^{-4}$ dimming and which rest-frame slice of the SED slides inside each fixed telescope filter.',
@@ -247,11 +247,11 @@ export const ASTRONOMY_GUIDES: Record<string, ConceptGuide> = {
       },
       {
         heading: 'Small grains vs. large (gray) grains',
-        body: 'Standard diffuse Galactic dust has $R_V \\approx 3.1$ and a prominent ultraviolet absorption bump near $2175\\,\\text{\\AA}$ from small carbonaceous grains. Inside dense molecular clouds, grains grow larger and scatter all optical colors more evenly—driving $R_V$ to $4.5\\text{–}6$, so total dimming $A_V$ can be huge even when reddening $E(B-V)$ looks modest.',
+        body: 'Standard diffuse Galactic dust has $R_V \\approx 3.1$ and a UV absorption bump near $2175\\,\\text{\\AA}$ from small carbonaceous grains. Inside dense molecular clouds, larger grains scatter optical wavelengths more evenly, raising $R_V$ to $4.5\\text{–}6$ so total dimming $A_V$ can be large even when reddening $E(B-V)$ looks modest.',
       },
       {
         heading: 'Effective-wavelength drift inside broad filters',
-        body: 'Because the blue edge of the $B$ filter gets extinguished harder than its red edge, heavy dust pushes the filter’s flux-weighted $\\lambda_{\\mathrm{eff}}$ toward the red—curving the reddening vector on color–color diagrams.',
+        body: 'Because the blue edge of the $B$ filter is extinguished more than its red edge, heavy dust shifts the filter’s flux-weighted $\\lambda_{\\mathrm{eff}}$ redward, curving the reddening vector on color–color diagrams.',
       },
     ],
     takeaway: 'Never plug in $R_V = 3.1$ automatically; always check grain environment and remember that extinction curves broadband effective wavelengths.',
@@ -264,15 +264,15 @@ export const ASTRONOMY_GUIDES: Record<string, ConceptGuide> = {
     variables: [
       { symbol: 'N_{\\mathrm{ion}}', meaning: 'Foreground absorbing column density along the line of sight ($\\mathrm{cm}^{-2}$).' },
       { symbol: '\\sigma(\\lambda)', meaning: 'Photoionization cross section, jumping vertically at $\\lambda_{\\mathrm{edge}}$ and falling roughly as $(\\lambda/\\lambda_{\\mathrm{edge}})^3$ blueward.' },
-      { symbol: 'z_{\\mathrm{abs}}', meaning: 'Redshift of the intervening absorber—which can be completely smaller than the source redshift $z_{\\mathrm{em}}$!' },
+      { symbol: 'z_{\\mathrm{abs}}', meaning: 'Redshift of the intervening absorber, which can be smaller than the source redshift $z_{\\mathrm{em}}$.' },
       { symbol: '\\mathrm{QE}(\\lambda)', meaning: 'Instrumental quantum efficiency and filter transmission envelope.' },
     ],
     plainSummary:
-      'When a photon has just enough energy to rip an electron cleanly out of a hydrogen atom ($91.2\\,\\mathrm{nm}$, the Lyman limit) or an X-ray inner shell (a K-edge), opacity suddenly jumps like a brick wall. The tricky part in real spectra is proving whether a cliff came from the source, a foreground gas cloud, or the telescope’s own detector.',
+      'When a photon has enough energy to eject an electron from hydrogen ($91.2\\,\\mathrm{nm}$, the Lyman limit) or an X-ray inner shell (a K-edge), opacity jumps sharply. In observed spectra, determine whether the drop comes from the source, a foreground gas cloud, or the detector.',
     deepWalkthrough: [
       {
         heading: 'Separate foreground $z_{\\mathrm{abs}}$ from host $z_{\\mathrm{em}}$',
-        body: 'Light from a distant quasar at $z_{\\mathrm{em}} = 3.5$ passes through unrelated gas clouds along the way. A cloud at $z_{\\mathrm{abs}} = 2.4$ carves a Lyman break at $91.2\\,\\mathrm{nm} \\times (1+2.4) = 310\\,\\mathrm{nm}$. Assigning that break to the quasar itself would get its distance wildly wrong.',
+        body: 'Light from a quasar at $z_{\\mathrm{em}} = 3.5$ passes through foreground gas clouds along the line of sight. A cloud at $z_{\\mathrm{abs}} = 2.4$ produces a Lyman break at $91.2\\,\\mathrm{nm} \\times (1+2.4) = 310\\,\\mathrm{nm}$. Assigning that break to the quasar itself yields the wrong distance.',
       },
       {
         heading: 'Saturation gives only a lower limit on column density',

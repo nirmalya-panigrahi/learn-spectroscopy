@@ -39,11 +39,11 @@ function ElementInspector({ el }: { el: ElementSpectroscopy }) {
   return (
     <section
       aria-label={`Spectroscopy details for ${el.name}`}
-      className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 mb-8"
+      className="border-y border-slate-200 py-5 mb-6"
     >
       <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-slate-100">
         <div className="flex items-center gap-4">
-          <div className={`w-16 h-16 rounded-xl border ${style.bg} ${style.border} flex flex-col items-center justify-center shrink-0`}>
+          <div className={`w-14 h-14 rounded-md border ${style.bg} ${style.border} flex flex-col items-center justify-center shrink-0`}>
             <span className="text-[10px] font-mono tabular-nums text-slate-500 leading-none">{el.z}</span>
             <span className={`font-display text-2xl font-semibold leading-tight ${style.text}`}>{el.symbol}</span>
           </div>
@@ -91,8 +91,8 @@ function ElementInspector({ el }: { el: ElementSpectroscopy }) {
             })}
           </svg>
         ) : (
-          <div className="rounded-lg bg-slate-50 border border-slate-200 px-4 py-3 text-xs text-slate-600">
-            No standardized optical/UV line list available in laboratory archives—studied primarily via theoretical atomic calculations or nuclear α/γ decay spectroscopy.
+          <div className="bg-slate-50 border-l-2 border-slate-300 px-4 py-2.5 text-xs text-slate-600">
+            No standardized optical/UV line list is archived; studied via atomic calculations or nuclear α/γ decay spectroscopy.
           </div>
         )}
       </div>
@@ -146,16 +146,13 @@ export function PeriodicTablePage() {
   const matchSet = useMemo(() => new Set(filtered.map((e) => e.z)), [filtered]);
 
   return (
-    <main className="flex-1 min-w-0 px-5 sm:px-8 lg:px-12 py-8 sm:py-10 max-w-[1280px] w-full">
-      <header className="mb-7 max-w-3xl">
-        <p className="text-xs font-medium text-slate-500 mb-2">
-          Reference Atlas · All 118 Elements (<MathInline latex="Z = 1\text{–}118" />)
-        </p>
+    <main className="flex-1 min-w-0 px-5 sm:px-8 lg:px-10 py-6 sm:py-8 max-w-[1280px] w-full">
+      <header className="mb-6 max-w-3xl">
         <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900">
           Periodic Table of Spectroscopy
         </h1>
-        <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-          Click any element to inspect its first ionization energy (<MathInline latex="\chi_1" /> for Saha equilibrium), representative emission/absorption wavelengths, NMR/MS signature, and role in Chemistry and Astronomy.
+        <p className="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+          Select any element to inspect first ionization energy (<MathInline latex="\chi_1" />), diagnostic wavelengths, NMR/MS signature, and chemistry or astronomy roles.
         </p>
       </header>
 
@@ -173,14 +170,14 @@ export function PeriodicTablePage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg overflow-x-auto">
+          <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-md overflow-x-auto">
             {(['All', 'Optical', 'UV', 'IR / Radio', 'Nuclear / Theory'] as const).map((b) => (
               <button
                 key={b}
                 type="button"
                 onClick={() => setBandFilter(b)}
-                className={`px-2.5 py-1.5 text-xs font-medium rounded-md whitespace-nowrap shrink-0 cursor-pointer ${
-                  bandFilter === b ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                className={`px-2.5 py-1.5 text-xs font-medium rounded-sm whitespace-nowrap shrink-0 cursor-pointer ${
+                  bandFilter === b ? 'bg-slate-900 text-white' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 {b}
@@ -188,12 +185,12 @@ export function PeriodicTablePage() {
             ))}
           </div>
 
-          <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
+          <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-md">
             <button
               type="button"
               onClick={() => setView('grid')}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md cursor-pointer ${
-                view === 'grid' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
+              className={`px-3 py-1.5 text-xs font-medium rounded-sm cursor-pointer ${
+                view === 'grid' ? 'bg-slate-900 text-white' : 'text-slate-600'
               }`}
             >
               Grid
@@ -201,8 +198,8 @@ export function PeriodicTablePage() {
             <button
               type="button"
               onClick={() => setView('table')}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md cursor-pointer ${
-                view === 'table' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
+              className={`px-3 py-1.5 text-xs font-medium rounded-sm cursor-pointer ${
+                view === 'table' ? 'bg-slate-900 text-white' : 'text-slate-600'
               }`}
             >
               Full Table
@@ -216,7 +213,7 @@ export function PeriodicTablePage() {
 
       {/* View 1: 18-Column Periodic Table Grid */}
       {view === 'grid' && (
-        <section aria-label="18-column periodic table" className="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 overflow-x-auto">
+        <section aria-label="18-column periodic table" className="overflow-x-auto">
           <div
             className="grid gap-1 min-w-[920px]"
             style={{
@@ -242,10 +239,10 @@ export function PeriodicTablePage() {
                   type="button"
                   onClick={() => setSelectedZ(el.z)}
                   style={{ gridRow: el.row, gridColumn: el.col }}
-                  title={`${el.z} ${el.name} — ${el.diagLine}`}
-                  className={`rounded-md border text-left px-1 py-0.5 flex flex-col justify-between transition-transform cursor-pointer ${st.bg} ${
+                  title={`${el.z} ${el.name}: ${el.diagLine}`}
+                  className={`rounded-sm border text-left px-1 py-0.5 flex flex-col justify-between cursor-pointer ${st.bg} ${
                     isSelected
-                      ? 'border-slate-900 ring-2 ring-slate-900/20 scale-105 z-10'
+                      ? 'border-slate-900 ring-2 ring-slate-900 z-10'
                       : st.border
                   } ${isMatch ? 'opacity-100' : 'opacity-20'}`}
                 >
@@ -270,7 +267,7 @@ export function PeriodicTablePage() {
 
       {/* View 2: Full Searchable 118-Element Reference Table */}
       {view === 'table' && (
-        <section aria-label="Full element spectroscopy table" className="bg-white rounded-xl border border-slate-200 overflow-x-auto">
+        <section aria-label="Full element spectroscopy table" className="border-y border-slate-200 overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50 text-slate-600 font-semibold">

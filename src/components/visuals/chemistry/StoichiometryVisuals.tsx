@@ -73,9 +73,9 @@ export function IhdVisualizer() {
             })}
             <text x="0" y="90" fontSize="11" fill="#334155" fontFamily="Plus Jakarta Sans, sans-serif">
               {res.ihd < 0
-                ? 'Negative IHD — check adduct or protonation state ([M+H]+, [M+NH4]+).'
+                ? 'Negative IHD: check adduct or protonation state ([M+H]+, [M+NH4]+).'
                 : res.isRadical
-                  ? 'Half-integer IHD — odd-electron radical or ion.'
+                  ? 'Half-integer IHD: odd-electron radical or ion.'
                   : res.ihd === 0
                     ? 'Fully saturated acyclic structure.'
                     : res.ihd >= 4
@@ -109,7 +109,7 @@ export function IhdVisualizer() {
           </div>
 
           {oxoMode && (counts.S > 0 || counts.O >= 2) && (
-            <p className="mt-3 text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+            <p className="mt-3 text-xs text-amber-900 bg-amber-50 border-l-2 border-amber-400 px-3 py-2">
               Hypervalent note: up to {Math.min(counts.O, counts.S * 2)} formal <MathInline latex="\mathrm{S{=}O}" /> double bonds may sit outside the carbon-skeleton IHD count.
             </p>
           )}
@@ -124,18 +124,18 @@ export function IhdVisualizer() {
           <SliderControl id="ihd-s" label="Sulfurs (S)" value={counts.S} min={0} max={2} onChange={(v) => update('S', v)} />
 
           <div className="pt-2 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
+            <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-md">
               <button
                 type="button"
                 onClick={() => setOxoMode(false)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md cursor-pointer ${!oxoMode ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'}`}
+                className={`px-3 py-1.5 text-xs font-medium rounded-sm cursor-pointer ${!oxoMode ? 'bg-slate-900 text-white' : 'text-slate-600'}`}
               >
                 Standard valence
               </button>
               <button
                 type="button"
                 onClick={() => setOxoMode(true)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md cursor-pointer ${oxoMode ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'}`}
+                className={`px-3 py-1.5 text-xs font-medium rounded-sm cursor-pointer ${oxoMode ? 'bg-slate-900 text-white' : 'text-slate-600'}`}
               >
                 Oxo check
               </button>
